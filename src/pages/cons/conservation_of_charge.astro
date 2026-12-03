@@ -215,7 +215,7 @@ import DisplayTable from "../../components/DisplayTable.astro"
 <Image src='/cons/ResistorExampleA.jpeg' width="2" > </Image>
 <p>Next, we will focus on section B.</p>
 <Image src='/cons/ResistorExampleB.jpeg' width="2" > </Image>
-<p>Now that we have reduced the resistors into 4 resistors in series, we can calculate the total resistance.
+<p>Now that we have reduced the resistors into 4 resistors in series, we can calculate the total resistance. </p>
 <Image src='/cons/ResistorExampleC.jpeg' width="4" > </Image>
 <p><b>Solution:</b> <InlineEquation equation="R_{eff}=4.11 \\Omega"/></p>
 </div>
@@ -234,5 +234,21 @@ import DisplayTable from "../../components/DisplayTable.astro"
 <p>KVL can be used when the circuit is modeled as a closed loop.</p>
 </CalloutCard>
 </CalloutContainer>
+
+<Example title="Practicing KVL" solution="True" id="KVL">
+<div class="d-flex flex-column">
+<p>Use KVL to solve for <InlineEquation equation="R_{3}"/>. The current that passes through <InlineEquation equation="R_{1}"/> is equal to 0.5 A.</p>
+<Image src='/cons/KVL_ex1.png' width="4" > </Image>
+</div>
+<div slot="solution">
+<p>We use these two loops to create KVL equations.</p>
+<Image src='/cons/KVL_ex1a.jpeg' width="4" > </Image>
+<p>Looking at Loop 1, we know <InlineEquation equation="i_{1} = 0.5"/>. We can use that to find <InlineEquation equation="i_{2}"/>.</p>
+<Image src='/cons/KVL_ex1b.jpeg' width="2" > </Image>
+<p>Now that we have <InlineEquation equation="i_{2}"/>, we can use Loop 2 to solve for <InlineEquation equation="R_{3}"/>.</p>
+<Image src='/cons/KVL_ex1c.jpeg' width="2" > </Image>
+<p><b>Solution:</b> <InlineEquation equation="R_{3}=8.8 \\Omega"/></p>
+</div>
+</Example>
 </SubSection>
 </Layout>
