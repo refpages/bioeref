@@ -100,16 +100,16 @@ import LaplaceSimulator from "../../components/LaplaceSimulator.astro"
             </thead>
             <tbody>
                 <tr>
-                    <td>Step</td><td><img id="step" src="/signals/laplacestep.png" style="width:250px; height:80px;" alt="There is a graph showing the shape of a step function. The plot begins at 0 until shoots up vertically to a constant value K where it remains at that value."/></td><td><InlineEquation title="Step" equation="x(t) \\begin{cases} &0\\ \\ \\ \\ t\\leq 0\\\\ &K\\ \\ \\ t>0\\\\ \\end{cases}"/></td><td><InlineEquation title="" equation="\\frac{K}{s}"/></td>
+                    <td>Step</td><td><img id="step" src="/signals/laplacestep.png" style="width:250px; height:80px;" alt="Graph of a step function that starts at 0 and rises vertically to a constant value K, where it remains."/></td><td><InlineEquation title="Step" equation="x(t) \\begin{cases} &0\\ \\ \\ \\ t\\leq 0\\\\ &K\\ \\ \\ t>0\\\\ \\end{cases}"/></td><td><InlineEquation title="" equation="\\frac{K}{s}"/></td>
                 </tr>
                 <tr>
-                    <td>Ramp</td><td><img id="ramp" src="/signals/ramp.png" style="width:250px; height:100px;" alt="there are two graphs showing two versions of ramp plots. In the first graph, the plot begins at 0 until it starts to increase at a constant rate, creating a ramp shape. The second graph is similar, except that instead of continuous values, it has discrete values."/></td><td><InlineEquation title="Ramp" equation="r(t) \\begin{cases} &0\\ \\ \\ \\ \\ \\ t\\leq 0\\\\ &Kt\\ \\ \\ t>0\\\\ \\end{cases}"/></td><td><InlineEquation title="" equation="\\frac{K}{s^2}"/></td>
+                    <td>Ramp</td><td><img id="ramp" src="/signals/ramp.png" style="width:250px; height:100px;" alt="Graph of a continuous ramp signal starting at 0, then increasing linearly at a constant slope from t = 1 second to 9 at t = 10 seconds."/></td><td><InlineEquation title="Ramp" equation="r(t) \\begin{cases} &0\\ \\ \\ \\ \\ \\ t\\leq 0\\\\ &Kt\\ \\ \\ t>0\\\\ \\end{cases}"/></td><td><InlineEquation title="" equation="\\frac{K}{s^2}"/></td>
                 </tr>
                 <tr>
-                    <td>Impulse</td><td><img id="impulse" src="/signals/impulse.png" style="width:250px; height:150px;" alt="there is one graph showing an impulse function. The plot has all 0 values, except for one spot along the x-axis at constant a. At this value, the plot shoots up to infinity"/></td><td><InlineEquation title="" equation="\\delta(t)"/></td><td><InlineEquation title="" equation="1"/></td>
+                    <td>Impulse</td><td><img id="impulse" src="/signals/impulse.png" style="width:250px; height:150px;" alt="Graph of a unit impulse function that is 0 everywhere except at t = 0, where a vertical blue arrow points upward from an open circle at 0 to 1.0."/></td><td><InlineEquation title="" equation="\\delta(t)"/></td><td><InlineEquation title="" equation="1"/></td>
                 </tr>
                 <tr>
-                    <td>Pulse/Rectangle</td><td><img id="" src="/signals/laplacepulse.png" style="width:250px; height:110px;"alt="there is a graph showing the space of a pulse or rectangular function. The plot begins at 0 until time t0 where it shoots vertically up to a value of 1. The plot remains at this value until t1 where it shoots vertically down back to 0, where it remains for the rest of the graph."/></td><td><InlineEquation title="" equation="rect(t) = \\begin{cases} &1\\ \\ \\ t_0<t<t_1\\\\ &0\\ \\ \\ else\\\\ \\end{cases}"/></td><td><InlineEquation title="" equation="\\frac{1}{s}-\\frac{e^{-t_{1}s}}{s}"/></td>
+                    <td>Pulse/Rectangle</td><td><img id="" src="/signals/laplacepulse.png" style="width:250px; height:110px;" alt="Graph of a rectangular pulse signal that starts at 0, jumps vertically to 1 at time t0, remains at 1 until time t1, and drops back to 0."/></td><td><InlineEquation title="" equation="rect(t) = \\begin{cases} &1\\ \\ \\ t_0<t<t_1\\\\ &0\\ \\ \\ else\\\\ \\end{cases}"/></td><td><InlineEquation title="" equation="\\frac{1}{s}-\\frac{e^{-t_{1}s}}{s}"/></td>
                 </tr>
             </tbody>
         </DisplayTable>
@@ -140,25 +140,275 @@ import LaplaceSimulator from "../../components/LaplaceSimulator.astro"
     </SubSection>
 
     <SubSection title="Example Laplace Transform" id="Forward">
+        <p>Because the Laplace transform is <strong>linear</strong>, you can split a composite causal signal (<InlineEquation equation="t \\geq 0"/>) into simpler terms, pull out constant coefficients, transform each term using the <a href="#lap-table">Laplace transform table</a> above, and sum the results:</p>
+        <DisplayEquation title="Linearity Property" background="True" equation="\\mathcal{L}\\{a f(t) + b g(t)\\} = a\\mathcal{L}\\{f(t)\\} + b\\mathcal{L}\\{g(t)\\} = aF(s) + bG(s)"/>
+        <p>This property allows almost any combination of steps, ramps, exponentials, and sinusoids to be transformed term by term without evaluating the defining integral directly.</p>
+        <Example id="laplace_forward_ex" title="Transform a composite causal signal into the s-domain." solution="True">
+            <p>Find the Laplace transform <InlineEquation equation="F(s)"/> of the causal signal (defined for <InlineEquation equation="t \\geq 0"/>):</p>
+            <DisplayEquation equation="f(t) = 3e^{-2t} + 5\\sin(4t) - 2\\cdot 1(t)"/>
+            <div slot="solution">
+                <p><strong>Step 1: Apply linearity.</strong> Break the signal into individual terms and factor out each constant coefficient:</p>
+                <DisplayEquation equation="F(s) = 3\\mathcal{L}\\{e^{-2t}\\} + 5\\mathcal{L}\\{\\sin(4t)\\} - 2\\mathcal{L}\\{1(t)\\}"/>
+                <p><strong>Step 2: Match each term to the transform table.</strong></p>
+                <Itemize>
+                    <Item>Exponential (<InlineEquation equation="a = 2"/>): <InlineEquation equation="\\mathcal{L}\\{e^{-2t}\\} = \\frac{1}{s + 2}"/></Item>
+                    <Item>Sine (<InlineEquation equation="\\omega = 4"/>): <InlineEquation equation="\\mathcal{L}\\{\\sin(4t)\\} = \\frac{4}{s^2 + 4^2} = \\frac{4}{s^2 + 16}"/></Item>
+                    <Item>Unit step: <InlineEquation equation="\\mathcal{L}\\{1(t)\\} = \\frac{1}{s}"/></Item>
+                </Itemize>
+                <p><strong>Step 3: Substitute and simplify.</strong></p>
+                <DisplayEquation equation="F(s) = 3\\left(\\frac{1}{s + 2}\\right) + 5\\left(\\frac{4}{s^2 + 16}\\right) - 2\\left(\\frac{1}{s}\\right)"/>
+                <DisplayEquation equation="F(s) = \\frac{3}{s + 2} + \\frac{20}{s^2 + 16} - \\frac{2}{s}"/>
+                <p>If a single rational fraction is needed, combine over the common denominator <InlineEquation equation="s(s+2)(s^2+16)"/>:</p>
+                <DisplayEquation equation="F(s) = \\frac{3s(s^2 + 16) + 20s(s + 2) - 2(s + 2)(s^2 + 16)}{s(s + 2)(s^2 + 16)} = \\frac{s^3 + 16s^2 + 56s - 64}{s(s + 2)(s^2 + 16)}"/>
+                <p><strong>Quick check:</strong> Using the initial value theorem, <InlineEquation equation="\\lim_{s \\to \\infty} sF(s) = 3 + 0 - 2 = 1"/>, which matches <InlineEquation equation="f(0^+) = 3e^{0} + 5\\sin(0) - 2 = 1"/>.</p>
+            </div>
+        </Example>
     </SubSection>
 
     <SubSection title="Example Inverse Laplace Transform" id="Backward">
+        <p>Most Laplace-domain expressions encountered in circuits and biomedical systems are proper rational functions—ratios of polynomials where the degree of the numerator is less than the degree of the denominator. Rarely does the entire fraction appear verbatim in the transform table. Instead, we use <strong>partial fraction expansion</strong> to split <InlineEquation equation="F(s)"/> into a sum of simpler terms whose inverse transforms can be read straight off the <a href="#lap-table">transform table</a>.</p>
+        <p>When the denominator factors into distinct linear factors <InlineEquation equation="(s + a_1)(s + a_2)\\cdots(s + a_n)"/>, write one constant numerator (<InlineEquation equation="A, B, \\dots"/>) over each factor, solve for the constants, and invert each term as a decaying exponential <InlineEquation equation="e^{-a_k t}"/> for <InlineEquation equation="t \\geq 0"/>. (Repeated factors and irreducible quadratic factors follow extended forms corresponding to <InlineEquation equation="te^{-at}"/> and damped sinusoids.)</p>
+        <Example id="laplace_inverse_ex" title="Find f(t) using partial fraction expansion." solution="True">
+            <p>Determine the causal time-domain signal <InlineEquation equation="f(t)"/> (for <InlineEquation equation="t \\geq 0"/>) corresponding to:</p>
+            <DisplayEquation equation="F(s) = \\frac{5}{(s + 1)(s + 4)}"/>
+            <div slot="solution">
+                <p><strong>Step 1: Set up the partial fraction expansion.</strong> The denominator has two distinct real roots (<InlineEquation equation="s = -1"/> and <InlineEquation equation="s = -4"/>), so write:</p>
+                <DisplayEquation equation="\\frac{5}{(s + 1)(s + 4)} = \\frac{A}{s + 1} + \\frac{B}{s + 4}"/>
+                <p><strong>Step 2: Clear the denominator.</strong> Multiply both sides by <InlineEquation equation="(s + 1)(s + 4)"/>:</p>
+                <DisplayEquation equation="5 = A(s + 4) + B(s + 1)"/>
+                <p><strong>Step 3: Solve for <InlineEquation equation="A"/> and <InlineEquation equation="B"/>.</strong> Substitute each root to isolate one unknown at a time:</p>
+                <Itemize>
+                    <Item>Let <InlineEquation equation="s = -1"/>: <InlineEquation equation="5 = A(-1 + 4) + B(0) = 3A \\implies A = \\frac{5}{3}"/></Item>
+                    <Item>Let <InlineEquation equation="s = -4"/>: <InlineEquation equation="5 = A(0) + B(-4 + 1) = -3B \\implies B = -\\frac{5}{3}"/></Item>
+                </Itemize>
+                <p>Substitute back into the expansion (and verify by recombining):</p>
+                <DisplayEquation equation="F(s) = \\frac{5/3}{s + 1} - \\frac{5/3}{s + 4} = \\frac{5}{3}\\left(\\frac{1}{s + 1} - \\frac{1}{s + 4}\\right)"/>
+                <p><strong>Step 4: Take the inverse Laplace transform.</strong> Using linearity and <InlineEquation equation="\\mathcal{L}^{-1}\\left\\{\\frac{1}{s + a}\\right\\} = e^{-at}"/> for <InlineEquation equation="t \\geq 0"/>:</p>
+                <DisplayEquation equation="f(t) = \\frac{5}{3}\\left(e^{-t} - e^{-4t}\\right), \\quad t \\geq 0"/>
+                <p><strong>Quick check:</strong> Recombining <InlineEquation equation="\\frac{5}{3}\\cdot\\frac{(s+4)-(s+1)}{(s+1)(s+4)}"/> recovers <InlineEquation equation="\\frac{5}{(s+1)(s+4)}"/>. Also, <InlineEquation equation="f(0) = \\frac{5}{3}(1 - 1) = 0"/> and <InlineEquation equation="\\lim_{t \\to \\infty} f(t) = 0"/>, matching the behavior of two stable decaying exponentials.</p>
+            </div>
+        </Example>
     </SubSection>
 
     <SubSection title="Laplace Transform With Differential Equations" id="Diff">
+        <p>One of the biggest advantages of the Laplace transform is that it converts linear constant-coefficient ordinary differential equations (ODEs) into algebraic equations—and automatically incorporates initial conditions measured just before <InlineEquation equation="t = 0"/> (denoted <InlineEquation equation="0^-"/>). For a signal <InlineEquation equation="f(t)"/> with Laplace transform <InlineEquation equation="F(s)"/>, the first two derivative properties are:</p>
+        <DisplayEquation title="First Derivative Property" background="True" equation="\\mathcal{L}\\{f'(t)\\} = sF(s) - f(0^-)"/>
+        <DisplayEquation title="Second Derivative Property" background="True" equation="\\mathcal{L}\\{f''(t)\\} = s^2 F(s) - sf(0^-) - f'(0^-)"/>
+        <p>In general, taking a derivative in time multiplies by <InlineEquation equation="s"/> in the Laplace domain and subtracts the initial-condition terms. That yields a straightforward four-step workflow for solving any linear ODE with constant coefficients:</p>
+        <Enumerate>
+            <Item><strong>Transform the ODE:</strong> Apply the Laplace transform to every term on both sides, substituting known initial conditions such as <InlineEquation equation="y(0^-)"/> and <InlineEquation equation="y'(0^-)"/>.</Item>
+            <Item><strong>Solve algebraically for <InlineEquation equation="Y(s)"/>:</strong> Collect all terms containing <InlineEquation equation="Y(s)"/> and isolate it as a rational function of <InlineEquation equation="s"/>.</Item>
+            <Item><strong>Apply partial fractions:</strong> Decompose <InlineEquation equation="Y(s)"/> into simple terms matching rows of the Laplace transform table.</Item>
+            <Item><strong>Inverse Laplace transform:</strong> Transform each term back to time to find <InlineEquation equation="y(t)"/> for <InlineEquation equation="t \\geq 0"/>, then verify initial and steady-state behavior.</Item>
+        </Enumerate>
+        <Example id="laplace_ode_ex" title="Solve a first-order ODE with a non-zero initial condition." solution="True">
+            <p>Solve the following differential equation for <InlineEquation equation="y(t)"/> (<InlineEquation equation="t \\geq 0"/>) with initial condition <InlineEquation equation="y(0^-) = 1"/>:</p>
+            <DisplayEquation equation="y'(t) + 2y(t) = 4\\cdot 1(t)"/>
+            <div slot="solution">
+                <p><strong>Step 1: Transform the ODE including initial conditions.</strong></p>
+                <DisplayEquation equation="\\left[sY(s) - y(0^-)\\right] + 2Y(s) = \\frac{4}{s}"/>
+                <p>Substitute <InlineEquation equation="y(0^-) = 1"/>:</p>
+                <DisplayEquation equation="sY(s) - 1 + 2Y(s) = \\frac{4}{s}"/>
+                <p><strong>Step 2: Solve algebraically for <InlineEquation equation="Y(s)"/>.</strong></p>
+                <DisplayEquation equation="(s + 2)Y(s) = \\frac{4}{s} + 1 = \\frac{s + 4}{s}"/>
+                <DisplayEquation equation="Y(s) = \\frac{s + 4}{s(s + 2)}"/>
+                <p>Notice how the initial condition and the input appear cleanly together: <InlineEquation equation="Y(s) = \\frac{1}{s+2} + \\frac{4}{s(s+2)}"/> (zero-input response plus zero-state response).</p>
+                <p><strong>Step 3: Apply partial fraction expansion.</strong></p>
+                <DisplayEquation equation="\\frac{s + 4}{s(s + 2)} = \\frac{A}{s} + \\frac{B}{s + 2}"/>
+                <p>Multiply both sides by <InlineEquation equation="s(s + 2)"/> to get <InlineEquation equation="s + 4 = A(s + 2) + Bs"/>:</p>
+                <Itemize>
+                    <Item>Let <InlineEquation equation="s = 0"/>: <InlineEquation equation="4 = 2A \\implies A = 2"/></Item>
+                    <Item>Let <InlineEquation equation="s = -2"/>: <InlineEquation equation="2 = -2B \\implies B = -1"/></Item>
+                </Itemize>
+                <DisplayEquation equation="Y(s) = \\frac{2}{s} - \\frac{1}{s + 2}"/>
+                <p><strong>Step 4: Inverse Laplace transform.</strong></p>
+                <DisplayEquation equation="y(t) = \\mathcal{L}^{-1}\\left\\{\\frac{2}{s} - \\frac{1}{s + 2}\\right\\} = 2 - e^{-2t}, \\quad t \\geq 0"/>
+                <p><strong>Verification:</strong></p>
+                <Itemize>
+                    <Item><strong>At <InlineEquation equation="t = 0"/>:</strong> <InlineEquation equation="y(0) = 2 - e^{0} = 2 - 1 = 1"/>, matching <InlineEquation equation="y(0^-) = 1"/>.</Item>
+                    <Item><strong>As <InlineEquation equation="t \\to \\infty"/>:</strong> <InlineEquation equation="y(\\infty) = 2 - 0 = 2"/>. Setting <InlineEquation equation="y'(\\infty) = 0"/> in the ODE gives <InlineEquation equation="2y(\\infty) = 4 \\implies y(\\infty) = 2"/>, which matches.</Item>
+                    <Item><strong>Back-substitution:</strong> Since <InlineEquation equation="y'(t) = 2e^{-2t}"/>, we get <InlineEquation equation="y'(t) + 2y(t) = 2e^{-2t} + 2(2 - e^{-2t}) = 2e^{-2t} + 4 - 2e^{-2t} = 4"/> for <InlineEquation equation="t \\geq 0"/>.</Item>
+                </Itemize>
+            </div>
+        </Example>
     </SubSection>
 
     <SubSection title="Laplace Transform With Block Diagrams" id="Block">
+        <p>For a linear time-invariant (LTI) system with zero initial conditions, convolution in the time domain becomes simple multiplication in the <InlineEquation equation="s"/>-domain:</p>
+        <DisplayEquation equation="y(t) = (x * h)(t) \\quad \\Longrightarrow \\quad Y(s) = H(s)X(s)"/>
+        <p>This lets us represent complex physiological, mechanical, and electronic systems—such as filters, amplifiers, sensors, and homeostatic control loops—as <strong>block diagrams</strong>. Each block multiplies its input signal by its transfer function, and interconnected blocks can be reduced algebraically to a single equivalent closed-loop or overall transfer function <InlineEquation equation="T(s) = \\frac{Y(s)}{X(s)}"/>.</p>
+
+        <DisplayTable id="block-rules-table">
+            <thead>
+                <tr>
+                    <th>Configuration</th>
+                    <th>Signal Relationship</th>
+                    <th>Equivalent Transfer Function <InlineEquation equation="T(s) = Y(s)/X(s)"/></th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Series (Cascade)</strong></td>
+                    <td>Output of <InlineEquation equation="G_1(s)"/> feeds directly into <InlineEquation equation="G_2(s)"/>: <InlineEquation equation="Y(s) = G_2(s)G_1(s)X(s)"/></td>
+                    <td><InlineEquation equation="G_1(s)G_2(s)"/></td>
+                </tr>
+                <tr>
+                    <td><strong>Parallel</strong></td>
+                    <td>Same input enters both blocks and their outputs sum: <InlineEquation equation="Y(s) = G_1(s)X(s) + G_2(s)X(s)"/></td>
+                    <td><InlineEquation equation="G_1(s) + G_2(s)"/></td>
+                </tr>
+                <tr>
+                    <td><strong>Negative Feedback</strong></td>
+                    <td>Error <InlineEquation equation="E(s) = X(s) - H(s)Y(s)"/> drives forward block <InlineEquation equation="G(s)"/>: <InlineEquation equation="Y(s) = G(s)E(s)"/></td>
+                    <td><InlineEquation equation="\\frac{G(s)}{1 + G(s)H(s)}"/></td>
+                </tr>
+            </tbody>
+        </DisplayTable>
+
+        <CalloutCard title="Positive vs. Negative Feedback">
+            <p class="mb-0">For a <strong>negative feedback</strong> loop (subtracting <InlineEquation equation="H(s)Y(s)"/> from <InlineEquation equation="X(s)"/>), the denominator is <InlineEquation equation="1 + G(s)H(s)"/>. If the summing junction instead adds the feedback signal (<strong>positive feedback</strong>), the sign flips to <InlineEquation equation="\\frac{G(s)}{1 - G(s)H(s)}"/>.</p>
+        </CalloutCard>
+
+        <figure class="border rounded bg-white text-dark p-3 my-3">
+            <svg role="img" aria-label="Series or cascade block diagram: input X(s) enters block G1(s), whose output enters block G2(s) to produce Y(s). This reduces to a single equivalent block G1(s)G2(s)." viewBox="0 0 760 120" class="w-100 h-auto d-block mx-auto" style="max-width: 760px;">
+                <title>Series (Cascade) Block Diagram Reduction</title>
+                <defs>
+                    <marker id="arrow-series" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto">
+                        <path d="M0,0 L9,4.5 L0,9 Z" fill="#1e293b"/>
+                    </marker>
+                </defs>
+                <text x="12" y="67" font-family="sans-serif" font-size="16" font-weight="600" fill="#111827">X(s)</text>
+                <line x1="50" y1="62" x2="99" y2="62" stroke="#1e293b" stroke-width="2" marker-end="url(#arrow-series)"/>
+                <rect x="100" y="37" width="90" height="50" rx="6" fill="#e6f1f6" stroke="#0d6efd" stroke-width="2"/>
+                <text x="145" y="68" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="600" fill="#111827">G&#8321;(s)</text>
+                <line x1="190" y1="62" x2="234" y2="62" stroke="#1e293b" stroke-width="2" marker-end="url(#arrow-series)"/>
+                <rect x="235" y="37" width="90" height="50" rx="6" fill="#e6f1f6" stroke="#0d6efd" stroke-width="2"/>
+                <text x="280" y="68" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="600" fill="#111827">G&#8322;(s)</text>
+                <line x1="325" y1="62" x2="374" y2="62" stroke="#1e293b" stroke-width="2" marker-end="url(#arrow-series)"/>
+                <text x="383" y="67" font-family="sans-serif" font-size="16" font-weight="600" fill="#111827">Y(s)</text>
+
+                <text x="448" y="70" text-anchor="middle" font-family="sans-serif" font-size="26" font-weight="700" fill="#475569">=</text>
+
+                <text x="478" y="67" font-family="sans-serif" font-size="16" font-weight="600" fill="#111827">X(s)</text>
+                <line x1="516" y1="62" x2="551" y2="62" stroke="#1e293b" stroke-width="2" marker-end="url(#arrow-series)"/>
+                <rect x="552" y="37" width="116" height="50" rx="6" fill="#f8fafc" stroke="#1e293b" stroke-width="2"/>
+                <text x="610" y="68" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="600" fill="#111827">G&#8321;(s)G&#8322;(s)</text>
+                <line x1="668" y1="62" x2="703" y2="62" stroke="#1e293b" stroke-width="2" marker-end="url(#arrow-series)"/>
+                <text x="712" y="67" font-family="sans-serif" font-size="16" font-weight="600" fill="#111827">Y(s)</text>
+            </svg>
+            <figcaption class="text-center small text-secondary mt-2"><strong>Series (Cascade):</strong> Multiply transfer functions placed end to end.</figcaption>
+        </figure>
+
+        <figure class="border rounded bg-white text-dark p-3 my-3">
+            <svg role="img" aria-label="Parallel block diagram: input X(s) splits into two branches entering blocks G1(s) and G2(s), whose outputs add together at a summing junction to produce Y(s). This reduces to a single equivalent block G1(s) plus G2(s)." viewBox="0 0 760 200" class="w-100 h-auto d-block mx-auto" style="max-width: 760px;">
+                <title>Parallel Block Diagram Reduction</title>
+                <defs>
+                    <marker id="arrow-parallel" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto">
+                        <path d="M0,0 L9,4.5 L0,9 Z" fill="#1e293b"/>
+                    </marker>
+                </defs>
+                <text x="12" y="105" font-family="sans-serif" font-size="16" font-weight="600" fill="#111827">X(s)</text>
+                <line x1="50" y1="100" x2="95" y2="100" stroke="#1e293b" stroke-width="2"/>
+                <circle cx="95" cy="100" r="4" fill="#1e293b"/>
+
+                <polyline points="95,100 95,52 144,52" fill="none" stroke="#1e293b" stroke-width="2" marker-end="url(#arrow-parallel)"/>
+                <rect x="145" y="27" width="90" height="50" rx="6" fill="#e6f1f6" stroke="#0d6efd" stroke-width="2"/>
+                <text x="190" y="58" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="600" fill="#111827">G&#8321;(s)</text>
+                <polyline points="235,52 305,52 305,80" fill="none" stroke="#1e293b" stroke-width="2" marker-end="url(#arrow-parallel)"/>
+                <text x="289" y="75" font-family="sans-serif" font-size="16" font-weight="700" fill="#198754">+</text>
+
+                <polyline points="95,100 95,148 144,148" fill="none" stroke="#1e293b" stroke-width="2" marker-end="url(#arrow-parallel)"/>
+                <rect x="145" y="123" width="90" height="50" rx="6" fill="#e6f1f6" stroke="#0d6efd" stroke-width="2"/>
+                <text x="190" y="154" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="600" fill="#111827">G&#8322;(s)</text>
+                <polyline points="235,148 305,148 305,120" fill="none" stroke="#1e293b" stroke-width="2" marker-end="url(#arrow-parallel)"/>
+                <text x="289" y="136" font-family="sans-serif" font-size="16" font-weight="700" fill="#198754">+</text>
+
+                <circle cx="305" cy="100" r="19" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+                <text x="305" y="107" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="600" fill="#111827">&#931;</text>
+
+                <line x1="324" y1="100" x2="374" y2="100" stroke="#1e293b" stroke-width="2" marker-end="url(#arrow-parallel)"/>
+                <text x="383" y="105" font-family="sans-serif" font-size="16" font-weight="600" fill="#111827">Y(s)</text>
+
+                <text x="443" y="108" text-anchor="middle" font-family="sans-serif" font-size="26" font-weight="700" fill="#475569">=</text>
+
+                <text x="470" y="105" font-family="sans-serif" font-size="16" font-weight="600" fill="#111827">X(s)</text>
+                <line x1="508" y1="100" x2="543" y2="100" stroke="#1e293b" stroke-width="2" marker-end="url(#arrow-parallel)"/>
+                <rect x="544" y="75" width="132" height="50" rx="6" fill="#f8fafc" stroke="#1e293b" stroke-width="2"/>
+                <text x="610" y="106" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="600" fill="#111827">G&#8321;(s) + G&#8322;(s)</text>
+                <line x1="676" y1="100" x2="711" y2="100" stroke="#1e293b" stroke-width="2" marker-end="url(#arrow-parallel)"/>
+                <text x="720" y="105" font-family="sans-serif" font-size="16" font-weight="600" fill="#111827">Y(s)</text>
+            </svg>
+            <figcaption class="text-center small text-secondary mt-2"><strong>Parallel:</strong> Add transfer functions whose outputs combine at a summing junction.</figcaption>
+        </figure>
+
+        <figure class="border rounded bg-white text-dark p-3 my-3">
+            <svg role="img" aria-label="Negative feedback block diagram: input X(s) enters a summing junction with a plus sign and feedback signal H(s)Y(s) enters with a minus sign. The error signal E(s) drives forward block G(s) to produce output Y(s), which feeds back through block H(s). This reduces to a single equivalent block G(s) divided by 1 plus G(s)H(s)." viewBox="0 0 800 220" class="w-100 h-auto d-block mx-auto" style="max-width: 800px;">
+                <title>Negative Feedback Block Diagram Reduction</title>
+                <defs>
+                    <marker id="arrow-feedback" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto">
+                        <path d="M0,0 L9,4.5 L0,9 Z" fill="#1e293b"/>
+                    </marker>
+                </defs>
+                <text x="10" y="67" font-family="sans-serif" font-size="16" font-weight="600" fill="#111827">X(s)</text>
+                <line x1="48" y1="62" x2="84" y2="62" stroke="#1e293b" stroke-width="2" marker-end="url(#arrow-feedback)"/>
+                <text x="71" y="51" font-family="sans-serif" font-size="16" font-weight="700" fill="#198754">+</text>
+
+                <circle cx="104" cy="62" r="19" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+                <text x="104" y="69" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="600" fill="#111827">&#931;</text>
+
+                <line x1="123" y1="62" x2="184" y2="62" stroke="#1e293b" stroke-width="2" marker-end="url(#arrow-feedback)"/>
+                <text x="154" y="49" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="600" fill="#475569">E(s)</text>
+
+                <rect x="185" y="37" width="96" height="50" rx="6" fill="#e6f1f6" stroke="#0d6efd" stroke-width="2"/>
+                <text x="233" y="68" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="600" fill="#111827">G(s)</text>
+
+                <line x1="281" y1="62" x2="369" y2="62" stroke="#1e293b" stroke-width="2" marker-end="url(#arrow-feedback)"/>
+                <circle cx="330" cy="62" r="4" fill="#1e293b"/>
+                <text x="378" y="67" font-family="sans-serif" font-size="16" font-weight="600" fill="#111827">Y(s)</text>
+
+                <polyline points="330,62 330,162 282,162" fill="none" stroke="#1e293b" stroke-width="2" marker-end="url(#arrow-feedback)"/>
+                <rect x="185" y="137" width="96" height="50" rx="6" fill="#e0f0e0" stroke="#198754" stroke-width="2"/>
+                <text x="233" y="168" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="600" fill="#111827">H(s)</text>
+                <polyline points="185,162 104,162 104,82" fill="none" stroke="#1e293b" stroke-width="2" marker-end="url(#arrow-feedback)"/>
+                <text x="115" y="96" font-family="sans-serif" font-size="18" font-weight="700" fill="#dc3545">&#8722;</text>
+                <text x="144" y="185" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="600" fill="#475569">H(s)Y(s)</text>
+
+                <text x="446" y="113" text-anchor="middle" font-family="sans-serif" font-size="26" font-weight="700" fill="#475569">=</text>
+
+                <text x="480" y="110" font-family="sans-serif" font-size="16" font-weight="600" fill="#111827">X(s)</text>
+                <line x1="518" y1="105" x2="553" y2="105" stroke="#1e293b" stroke-width="2" marker-end="url(#arrow-feedback)"/>
+                <rect x="554" y="68" width="158" height="74" rx="6" fill="#f8fafc" stroke="#1e293b" stroke-width="2"/>
+                <text x="633" y="95" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="600" fill="#111827">G(s)</text>
+                <line x1="574" y1="105" x2="692" y2="105" stroke="#111827" stroke-width="2"/>
+                <text x="633" y="128" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="600" fill="#111827">1 + G(s)H(s)</text>
+                <line x1="712" y1="105" x2="747" y2="105" stroke="#1e293b" stroke-width="2" marker-end="url(#arrow-feedback)"/>
+                <text x="756" y="110" font-family="sans-serif" font-size="16" font-weight="600" fill="#111827">Y(s)</text>
+            </svg>
+            <figcaption class="text-center small text-secondary mt-2"><strong>Negative Feedback:</strong> Closing the loop produces the transfer function G(s) / (1 + G(s)H(s)).</figcaption>
+        </figure>
+
+        <Example id="laplace_block_ex" title="Reduce a unity negative feedback loop." solution="True">
+            <p>A negative feedback control loop has forward plant <InlineEquation equation="G(s) = \\frac{10}{s + 2}"/> and unity feedback <InlineEquation equation="H(s) = 1"/>. Find the closed-loop transfer function <InlineEquation equation="T(s) = \\frac{Y(s)}{X(s)}"/>.</p>
+            <div slot="solution">
+                <p><strong>Step 1: Write the negative feedback formula.</strong></p>
+                <DisplayEquation equation="T(s) = \\frac{Y(s)}{X(s)} = \\frac{G(s)}{1 + G(s)H(s)}"/>
+                <p><strong>Step 2: Substitute <InlineEquation equation="G(s)"/> and <InlineEquation equation="H(s)"/>.</strong></p>
+                <DisplayEquation equation="T(s) = \\frac{\\frac{10}{s + 2}}{1 + \\frac{10}{s + 2}\\cdot 1}"/>
+                <p><strong>Step 3: Clear the compound fraction.</strong> Multiply numerator and denominator by <InlineEquation equation="(s + 2)"/>:</p>
+                <DisplayEquation equation="T(s) = \\frac{10}{(s + 2) + 10} = \\frac{10}{s + 12}"/>
+                <p><strong>Physical insight:</strong> Open-loop, <InlineEquation equation="G(s)"/> has a pole at <InlineEquation equation="s = -2"/> (time constant <InlineEquation equation="\\tau = 0.5\\,\\text{s}"/>) and DC gain <InlineEquation equation="G(0) = 5"/>. Closing the negative feedback loop shifts the pole left to <InlineEquation equation="s = -12"/> (<InlineEquation equation="\\tau = \\frac{1}{12} \\approx 0.083\\,\\text{s}"/>)—making the system six times faster while reducing its DC gain to <InlineEquation equation="T(0) = \\frac{10}{12} = \\frac{5}{6} \\approx 0.83"/>.</p>
+            </div>
+        </Example>
     </SubSection>
 
     <div class="d-flex justify-content-between align-items-center mt-4 pt-3 border-top">
         <a href="/signals/convolution?origin=coursemenu" class="btn btn-outline-primary d-inline-flex align-items-center gap-2">
-            <i class="bi bi-arrow-left"></i>
+            <i class="bi bi-arrow-left" aria-hidden="true"></i>
             <span>Previous: Convolution</span>
         </a>
         <a href="/signals/transfer_functions?origin=coursemenu" class="btn btn-outline-primary d-inline-flex align-items-center gap-2">
             <span>Next: Transfer Functions</span>
-            <i class="bi bi-arrow-right"></i>
+            <i class="bi bi-arrow-right" aria-hidden="true"></i>
         </a>
     </div>
 </Layout>

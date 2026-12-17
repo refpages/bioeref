@@ -7,7 +7,7 @@
     <!-- Header -->
     <div class="card-header bg-white border-bottom py-2 px-3 d-flex flex-wrap justify-content-between align-items-center gap-2">
         <div class="d-flex align-items-center gap-2">
-            <i class="bi bi-soundwave text-warning fs-4"></i>
+            <i class="bi bi-soundwave text-warning fs-4" aria-hidden="true"></i>
             <div>
                 <h5 class="mb-0 text-primary fw-bold">Time-Domain Signal Lab</h5>
                 <span class="text-muted small" style="font-size: 0.78rem;">Explore waveform synthesis, time-shifting, and continuous vs. discrete sampling.</span>
@@ -50,11 +50,11 @@
 
             <div class="col-auto ms-auto d-flex align-items-center gap-1">
                 <button type="button" class="btn btn-sm btn-outline-success d-inline-flex align-items-center gap-1 px-2 py-0" id="td-play-btn" title="Animate time sweep">
-                    <i class="bi bi-play-fill" id="td-play-icon"></i>
+                    <i class="bi bi-play-fill" id="td-play-icon" aria-hidden="true"></i>
                     <span id="td-play-text" class="small">Play</span>
                 </button>
-                <button type="button" class="btn btn-sm btn-outline-secondary px-2 py-0" id="td-reset-btn" title="Reset parameters">
-                    <i class="bi bi-arrow-counterclockwise"></i>
+                <button type="button" class="btn btn-sm btn-outline-secondary px-2 py-0" id="td-reset-btn" title="Reset parameters" aria-label="Reset parameters">
+                    <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i>
                 </button>
             </div>
         </div>
@@ -71,7 +71,7 @@
             </div>
 
             <div class="canvas-wrapper position-relative" style="height: 250px;">
-                <canvas id="td-main-canvas" class="w-100 h-100 rounded border bg-white" style="cursor: crosshair; touch-action: none;"></canvas>
+                <canvas id="td-main-canvas" class="w-100 h-100 rounded border bg-white" style="cursor: crosshair; touch-action: none;" role="img" aria-label="Interactive time-domain waveform plot displaying the analog signal x(t), optional unshifted reference, and optional discrete sampled stems x[n]."></canvas>
                 <div class="position-absolute bottom-0 start-0 m-2 px-2 py-0 bg-white bg-opacity-75 rounded border" style="pointer-events: none; font-size: 0.72rem;">
                     <span class="text-primary fw-bold" id="td-curve-legend">━ Analog x(t)</span>
                     <span id="td-ref-legend" class="d-none ms-2 text-muted">╌╌ Original (t₀=0)</span>

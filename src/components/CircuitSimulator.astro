@@ -7,7 +7,7 @@
     <div class="card-header bg-primary text-white p-3 p-md-4 d-flex flex-wrap justify-content-between align-items-center gap-3">
         <div class="d-flex align-items-center gap-3">
             <div class="bg-white bg-opacity-25 p-2 rounded-3 d-flex align-items-center justify-content-center" style="width: 44px; height: 44px;">
-                <i class="bi bi-cpu-fill fs-4 text-warning"></i>
+                <i class="bi bi-cpu-fill fs-4 text-warning" aria-hidden="true"></i>
             </div>
             <div>
                 <h4 class="mb-0 fw-bold">Interactive Circuit, Current &amp; Filter Lab</h4>
@@ -15,7 +15,7 @@
             </div>
         </div>
         <div class="d-flex align-items-center gap-2 flex-wrap">
-            <span class="badge bg-white text-primary px-3 py-2 fs-6 fw-bold shadow-sm" id="circuit-mode-badge">RC Low-Pass Filter</span>
+            <span class="badge bg-white text-primary px-3 py-2 fs-6 fw-bold shadow-sm" id="circuit-mode-badge">RC High-Pass Filter</span>
             <span class="badge bg-success text-white px-3 py-2 fs-6 fw-bold shadow-sm" id="circuit-state-badge">Passband</span>
         </div>
     </div>
@@ -25,14 +25,14 @@
         <div class="card border p-3 mb-4 bg-white shadow-sm">
             <div class="row g-3 align-items-center">
                 <!-- Topology Select -->
-                <div class="col-12 col-lg-5">
-                    <div class="d-flex align-items-center gap-2">
+                <div class="col-12 col-xl-7">
+                    <div class="d-flex flex-column flex-sm-row align-items-sm-center gap-2">
                         <label for="circuit-topology-select" class="form-label fw-bold text-secondary mb-0 text-nowrap" style="font-size: 0.9rem;">
-                            <i class="bi bi-diagram-3-fill me-1 text-primary"></i> Topology:
+                            <i class="bi bi-diagram-3-fill me-1 text-primary" aria-hidden="true"></i> Topology:
                         </label>
-                        <select id="circuit-topology-select" class="form-select border-primary-subtle shadow-sm fw-semibold" style="font-size: 0.9rem;">
-                            <option value="lowpass" selected>RC Low-Pass Filter (Series R, Shunt C)</option>
-                            <option value="highpass">RC High-Pass Filter (Series C, Shunt R)</option>
+                        <select id="circuit-topology-select" class="form-select border-primary-subtle shadow-sm fw-semibold w-100" style="font-size: 0.9rem; min-width: 320px;">
+                            <option value="highpass" selected>RC High-Pass Filter (Series C, Shunt R)</option>
+                            <option value="lowpass">RC Low-Pass Filter (Series R, Shunt C)</option>
                             <option value="ohms">Resistive Divider (Ohm's Law: Series R1, R2)</option>
                             <option value="bandpass">RC Band-Pass Filter (Cascaded Sections)</option>
                         </select>
@@ -40,19 +40,19 @@
                 </div>
 
                 <!-- Action Buttons -->
-                <div class="col-12 col-lg-7 d-flex justify-content-start justify-content-lg-end align-items-center gap-2 flex-wrap">
+                <div class="col-12 col-xl-5 d-flex justify-content-start justify-content-xl-end align-items-center gap-2 flex-wrap">
                     <button id="circuit-set-fc-btn" class="btn btn-outline-primary btn-sm px-3 py-1 shadow-sm text-nowrap fw-semibold" title="Jump input frequency to cutoff frequency fc">
-                        <i class="bi bi-crosshair me-1"></i> Tune to <em>f</em><sub>c</sub> (-3 dB)
+                        <i class="bi bi-crosshair me-1" aria-hidden="true"></i> Tune to <em>f</em><sub>c</sub> (-3 dB)
                     </button>
                     <button id="circuit-speed-btn" class="btn btn-outline-secondary btn-sm px-3 py-1 shadow-sm text-nowrap fw-semibold" title="Toggle simulation animation speed">
-                        <i class="bi bi-speedometer2 me-1"></i> <span id="circuit-speed-text">Speed: Normal</span>
+                        <i class="bi bi-speedometer2 me-1" aria-hidden="true"></i> <span id="circuit-speed-text">Speed: Normal</span>
                     </button>
                     <button id="circuit-play-btn" class="btn btn-warning btn-sm px-3 py-1 shadow-sm d-inline-flex align-items-center gap-1 text-nowrap fw-semibold">
-                        <i class="bi bi-pause-fill fs-6" id="circuit-play-icon"></i>
+                        <i class="bi bi-pause-fill fs-6" id="circuit-play-icon" aria-hidden="true"></i>
                         <span id="circuit-play-text">Pause</span>
                     </button>
                     <button id="circuit-reset-btn" class="btn btn-outline-secondary btn-sm px-3 py-1 shadow-sm text-nowrap fw-semibold" title="Reset default components">
-                        <i class="bi bi-arrow-counterclockwise me-1"></i> Reset
+                        <i class="bi bi-arrow-counterclockwise me-1" aria-hidden="true"></i> Reset
                     </button>
                 </div>
             </div>
@@ -65,14 +65,14 @@
                 <div class="card border h-100 shadow-sm bg-body">
                     <div class="card-header bg-white py-2 px-3 d-flex justify-content-between align-items-center border-bottom">
                         <span class="fw-bold text-primary small d-flex align-items-center gap-1">
-                            <i class="bi bi-lightning-charge-fill text-warning fs-6"></i> Circuit Schematic
+                            <i class="bi bi-lightning-charge-fill text-warning fs-6" aria-hidden="true"></i> Circuit Schematic
                         </span>
                         <span class="badge bg-warning-subtle text-warning-emphasis font-monospace border px-2 py-0" style="font-size: 0.75rem;">
                             Electrons <em>i(t)</em>
                         </span>
                     </div>
                     <div class="card-body p-2 position-relative d-flex justify-content-center align-items-center bg-white" style="min-height: 290px;">
-                        <canvas id="circuit-schem-canvas" class="w-100 rounded" style="height: 280px; display: block;"></canvas>
+                        <canvas id="circuit-schem-canvas" class="w-100 rounded" style="height: 280px; display: block;" role="img" aria-label="Animated interactive circuit schematic displaying live electron current flow i(t) through the selected filter or resistive divider topology."></canvas>
                     </div>
                     <div class="card-footer bg-light py-2 px-3 border-top">
                         <div class="row g-1 text-center font-monospace" style="font-size: 0.8rem;">
@@ -89,7 +89,7 @@
                 <div class="card border h-100 shadow-sm bg-body">
                     <div class="card-header bg-white py-2 px-3 d-flex justify-content-between align-items-center border-bottom">
                         <span class="fw-bold text-success small d-flex align-items-center gap-1">
-                            <i class="bi bi-activity text-success fs-6"></i> Oscilloscope
+                            <i class="bi bi-activity text-success fs-6" aria-hidden="true"></i> Oscilloscope
                         </span>
                         <div class="d-flex gap-1 font-monospace" style="font-size: 0.72rem;">
                             <span class="badge bg-primary-subtle text-primary border px-1 py-0">Vin</span>
@@ -98,7 +98,7 @@
                         </div>
                     </div>
                     <div class="card-body p-2 position-relative d-flex justify-content-center align-items-center bg-white" style="min-height: 290px;">
-                        <canvas id="circuit-scope-canvas" class="w-100 rounded" style="height: 280px; display: block;"></canvas>
+                        <canvas id="circuit-scope-canvas" class="w-100 rounded" style="height: 280px; display: block;" role="img" aria-label="Dual-trace oscilloscope plotting live input voltage Vin, output voltage Vout, and circuit current i(t) waveforms."></canvas>
                     </div>
                     <div class="card-footer bg-light py-2 px-3 border-top">
                         <div class="row g-1 text-center font-monospace" style="font-size: 0.8rem;">
@@ -118,7 +118,7 @@
                 <div class="col-12 col-md-6">
                     <div class="p-3 rounded-3 border bg-light-subtle h-100">
                         <div class="d-flex align-items-center gap-2 mb-3 pb-2 border-bottom">
-                            <i class="bi bi-broadcast text-primary fs-5"></i>
+                            <i class="bi bi-broadcast text-primary fs-5" aria-hidden="true"></i>
                             <h6 class="fw-bold text-primary mb-0">1. AC Signal Generator</h6>
                         </div>
 
@@ -158,7 +158,7 @@
                 <div class="col-12 col-md-6">
                     <div class="p-3 rounded-3 border bg-light-subtle h-100">
                         <div class="d-flex align-items-center gap-2 mb-3 pb-2 border-bottom">
-                            <i class="bi bi-tools text-warning-emphasis fs-5"></i>
+                            <i class="bi bi-tools text-warning-emphasis fs-5" aria-hidden="true"></i>
                             <h6 class="fw-bold text-warning-emphasis mb-0">2. Circuit Component Values</h6>
                         </div>
 
@@ -200,7 +200,7 @@
         <div class="p-3 p-md-4 rounded-3 border bg-white shadow-sm">
             <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3 pb-2 border-bottom">
                 <div class="d-flex align-items-center gap-2">
-                    <i class="bi bi-calculator-fill text-warning fs-5"></i>
+                    <i class="bi bi-calculator-fill text-warning fs-5" aria-hidden="true"></i>
                     <div>
                         <h6 class="mb-0 fw-bold text-primary">Circuit &amp; Filter Calculator</h6>
                     </div>

@@ -33,7 +33,7 @@ import TimeDomainSimulator from "../../components/TimeDomainSimulator.astro"
 <Section title="Time Domain" id="Time Domain"></Section>
 <SubSection title="Introduction" id="Introduction">
     <p>The most intuitive way for signals to be represented is in the time domain. Any particular signal is made up of a measured value on the y axis, and the time at which that measurement was obtained on the x axis. These signals are directly related to physical signals, for example, the electrical impulses that control heart rate in an EKG is measured in the time domain and provides useful physiological information about the patient it is sourced from.</p>
-        <Image src="/signals/EKGsignal.png"><span class="fw-bold">Figure 1.</span> An EKG signal in the time domain with peaks composing the PQRST complex labelled. Each peak corresponds to a specific time in seconds. (<a href="https://cdn.pasco.com/product_document/012-16895A_EKG.pdf">image source</a>)</Image>
+        <Image src="/signals/EKGsignal.png" width="6" alt="Electrocardiogram (EKG) voltage in millivolts versus time in seconds over 2.8 seconds showing four repeating heartbeats, with one cycle annotated for the P wave, dashed-box QRS complex (Q, R, S), and T wave."><span class="fw-bold">Figure 1.</span> An EKG signal in the time domain with peaks composing the PQRST complex labelled. Each peak corresponds to a specific time in seconds. (<a href="https://cdn.pasco.com/product_document/012-16895A_EKG.pdf">image source</a>)</Image>
     <p>In this EKG, the time domain is useful for analysing the PQRST components of the heart's electrical signals. Changes in the interval between these components such as delays, hastening, additional, or missing components can indicate pathology, and suggest specific causes.</p>
         <CalloutCard title="Additional Info:">
             <p>Learn more about how EKGs are used in healthcare from the <a href="https://www.heart.org/en/health-topics/heart-attack/diagnosing-a-heart-attack/electrocardiogram">American Heart Association.</a></p>
@@ -43,82 +43,40 @@ import TimeDomainSimulator from "../../components/TimeDomainSimulator.astro"
 
 <SubSection title="Signal Characteristics" id="Signal Characteristics">
 <p>Signals within the time domain have a set of characteristics that can categorize the type of signal it is, what information it holds or lacks, and what can be done with it mathematically for analysis.</p>
-<DisplayTable id="shape-table">
+<DisplayTable id="shape-table" class_="align-middle">
     <thead>
         <tr>
-            <th>Definition</th><th>Rough Picture</th>
+            <th style="width: 55%;">Definition</th><th style="width: 45%;">Rough Picture</th>
         </tr>
     </thead>
     <tbody>
         <tr>
             <td><b><u>Sinusoid</u></b>: Usually represents sounds. Defined mathematically with sine and cosine functions.</td>
-            <td><img id="sine" src="/signals/sinusoid.png" style="width:250px; height:170px;">
-                <style type="text/css">
-                #sine {
-                    display: block; 
-                    margin-left: auto;
-                    margin-right: auto }
-                </style></td>
+            <td><img id="sine" src="/signals/sinusoid.png" class="d-block mx-auto img-fluid" style="width:100%; max-width:340px; height:auto;" alt="Continuous blue sine wave oscillating smoothly between -5 and +5 with a 1-second period over 0 to 4 seconds."></td>
         </tr>
         <tr>
             <td><b><u>Step</u></b>: Represents different, digital states which the signal value jumps to instantaneously. A unit step jumps from 0 to 1.</td>
-            <td><img id="step" src="/signals/step.png" style="width:250px; height:110px;">
-                <style type="text/css">
-                #step {
-                    display: block; 
-                    margin-left: auto;
-                    margin-right: auto }
-                </style></td>
+            <td><img id="step" src="/signals/step.png" class="d-block mx-auto img-fluid" style="width:100%; max-width:340px; height:auto;" alt="Continuous step signal staying at 0 from -10 to 1 second, then jumping vertically to 1 and staying at 1 through 10 seconds."></td>
         </tr>
         <tr>
             <td><b><u>Ramp/Triangle</u></b>: A sweep function that either increases or decreases at a constant rate. Forms a ramp when changing values and triangle when returning to the original.</td>
-            <td><img id="ramp" src="/signals/ramp.png" style="width:250px; height:110px;">
-                <style type="text/css">
-                #ramp {
-                    display: block; 
-                    margin-left: auto;
-                    margin-right: auto }
-                </style></td>
+            <td><img id="ramp" src="/signals/ramp.png" class="d-block mx-auto img-fluid" style="width:100%; max-width:340px; height:auto;" alt="Continuous ramp signal staying at 0 from -10 to 1 second, then increasing linearly to 9 at 10 seconds."></td>
         </tr>
         <tr>
             <td><b><u>Rectangle</u></b>: A temporary state change that returns to the original value. Can be represented as two, opposite Step functions offset in time.</td>
-            <td><img id="rectangle" src="/signals/rectangle.png" style="width:250px; height:110px;">
-                <style type="text/css">
-                #rectangle {
-                    display: block; 
-                    margin-left: auto;
-                    margin-right: auto }
-                </style></td>
+            <td><img id="rectangle" src="/signals/rectangle.png" class="d-block mx-auto img-fluid" style="width:100%; max-width:340px; height:auto;" alt="Continuous rectangular pulse signal staying at 0 except from 1 to 6 seconds, where it holds a constant value of 1."></td>
         </tr>
         <tr>
             <td><b><u>Sinc</u></b>: A decaying function that can be used to represent an attenuating signal, based on a sinusoidal signal.</td>
-            <td><img id="sinc" src="/signals/sinc.png" style="width:250px; height:110px;">
-                <style type="text/css">
-                #sinc {
-                    display: block; 
-                    margin-left: auto;
-                    margin-right: auto }
-                </style></td>
+            <td><img id="sinc" src="/signals/sinc.png" class="d-block mx-auto img-fluid" style="width:100%; max-width:340px; height:auto;" alt="Continuous sinc signal peaking at 1 at t = 0 and oscillating symmetrically with decaying amplitude toward 0 as time approaches -10 and +10 seconds."></td>
         </tr>
         <tr>
             <td><b><u>Impulse</u></b>: An infinitely tall and infinitely thin function. Useful for system response testing.</td>
-            <td><img id="impulse" src="/signals/impulse.png" style="width:250px; height:170px;">
-                <style type="text/css">
-                #impulse {
-                    display: block; 
-                    margin-left: auto;
-                    margin-right: auto }
-                </style></td>
+            <td><img id="impulse" src="/signals/impulse.png" class="d-block mx-auto img-fluid" style="width:100%; max-width:340px; height:auto;" alt="Unit impulse signal that is 0 from -2 to 2 except at t = 0, where a vertical blue arrow rises from an open circle at 0 to 1.0."></td>
         </tr>
         <tr>
             <td><b><u>Exponential</u></b>: Can be used to represent non-linear functions, and things that have a limit or asymptote.</td>
-            <td><img id="expo" src="/signals/expo.png" style="width:250px; height:170px;">
-                <style type="text/css">
-                #expo {
-                    display: block; 
-                    margin-left: auto;
-                    margin-right: auto }
-                </style></td>
+            <td><img id="expo" src="/signals/expo.png" class="d-block mx-auto img-fluid" style="width:100%; max-width:340px; height:auto;" alt="Increasing exponential curve approaching 0 for negative x, passing through (0, 1) and (1, e), and rising steeply for positive x."></td>
         </tr>
     </tbody>
 </DisplayTable>
@@ -129,7 +87,7 @@ import TimeDomainSimulator from "../../components/TimeDomainSimulator.astro"
 <DisplayTable id="char-table">
     <thead>
         <tr>
-            <th>Characteristic</th><th>Definition</th>
+            <th style="width: 30%;">Characteristic</th><th style="width: 70%;">Definition</th>
         </tr>
     </thead>
     <tbody>
@@ -168,12 +126,12 @@ import TimeDomainSimulator from "../../components/TimeDomainSimulator.astro"
 
     <div class="d-flex justify-content-between align-items-center mt-4 pt-3 border-top">
         <a href="/signals/introduction_to_signals_and_systems?origin=coursemenu" class="btn btn-outline-primary d-inline-flex align-items-center gap-2">
-            <i class="bi bi-arrow-left"></i>
+            <i class="bi bi-arrow-left" aria-hidden="true"></i>
             <span>Previous: Introduction to Signals and Systems</span>
         </a>
         <a href="/signals/fourier_transform?origin=coursemenu" class="btn btn-outline-primary d-inline-flex align-items-center gap-2">
             <span>Next: Fourier Transform</span>
-            <i class="bi bi-arrow-right"></i>
+            <i class="bi bi-arrow-right" aria-hidden="true"></i>
         </a>
     </div>
 </Layout>

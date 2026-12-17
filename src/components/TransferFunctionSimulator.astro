@@ -7,7 +7,7 @@
     <!-- Header -->
     <div class="card-header bg-white border-bottom py-2 px-3 d-flex flex-wrap justify-content-between align-items-center gap-2">
         <div class="d-flex align-items-center gap-2">
-            <i class="bi bi-diagram-3-fill text-warning fs-4"></i>
+            <i class="bi bi-diagram-3-fill text-warning fs-4" aria-hidden="true"></i>
             <div>
                 <h5 class="mb-0 text-primary fw-bold">Interactive Transfer Function Lab</h5>
                 <span class="text-muted small" style="font-size: 0.78rem;">Explore how Laplace transfer functions shape time-domain signals and combine in series & parallel.</span>
@@ -51,11 +51,11 @@
             <!-- Play & Reset Buttons -->
             <div class="col-auto ms-auto d-flex align-items-center gap-1">
                 <button type="button" class="btn btn-sm btn-outline-success d-inline-flex align-items-center gap-1 px-2 py-1" id="tf-play-btn" title="Animate signal flow and time sweep">
-                    <i class="bi bi-play-fill" id="tf-play-icon"></i>
+                    <i class="bi bi-play-fill" id="tf-play-icon" aria-hidden="true"></i>
                     <span id="tf-play-text" class="small">Play</span>
                 </button>
-                <button type="button" class="btn btn-sm btn-outline-secondary px-2 py-1" id="tf-reset-btn" title="Reset parameters">
-                    <i class="bi bi-arrow-counterclockwise"></i>
+                <button type="button" class="btn btn-sm btn-outline-secondary px-2 py-1" id="tf-reset-btn" title="Reset parameters" aria-label="Reset parameters">
+                    <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i>
                 </button>
             </div>
         </div>
@@ -75,14 +75,14 @@
         <div class="canvas-card p-2 rounded-3 border bg-light position-relative mb-2">
             <div class="d-flex justify-content-between align-items-center px-1 mb-1" style="font-size: 0.75rem;">
                 <span class="fw-bold text-dark">
-                    <i class="bi bi-bounding-box-circles me-1 text-primary"></i> Block Diagram Signal Flow: <em>Y(s) = H(s) &middot; U(s)</em>
+                    <i class="bi bi-bounding-box-circles me-1 text-primary" aria-hidden="true"></i> Block Diagram Signal Flow: <em>Y(s) = H(s) &middot; U(s)</em>
                 </span>
                 <span class="badge bg-white text-secondary font-monospace border" id="tf-topology-title">
                     1st-Order Single Block
                 </span>
             </div>
             <div class="canvas-wrapper position-relative" style="height: 76px;">
-                <canvas id="tf-block-canvas" class="w-100 h-100 rounded border bg-white"></canvas>
+                <canvas id="tf-block-canvas" class="w-100 h-100 rounded border bg-white" role="img" aria-label="Transfer function block diagram illustrating signal flow from input U(s) through the selected system architecture to output Y(s)."></canvas>
             </div>
         </div>
 
@@ -90,7 +90,7 @@
         <div class="canvas-card p-2 rounded-3 border bg-light position-relative mb-2">
             <div class="d-flex flex-wrap justify-content-between align-items-center px-1 mb-1 gap-2" style="font-size: 0.78rem;">
                 <span class="fw-bold text-dark">
-                    <i class="bi bi-activity text-primary me-1"></i> Time-Domain Response <em>y(t)</em>
+                    <i class="bi bi-activity text-primary me-1" aria-hidden="true"></i> Time-Domain Response <em>y(t)</em>
                 </span>
                 <div class="d-flex align-items-center gap-2 ms-auto font-monospace">
                     <span class="badge bg-primary-subtle text-primary border" id="tf-formula-readout">
@@ -103,7 +103,7 @@
             </div>
 
             <div class="canvas-wrapper position-relative" style="height: 230px;">
-                <canvas id="tf-response-canvas" class="w-100 h-100 rounded border bg-white" style="cursor: crosshair; touch-action: none;"></canvas>
+                <canvas id="tf-response-canvas" class="w-100 h-100 rounded border bg-white" style="cursor: crosshair; touch-action: none;" role="img" aria-label="Time-domain response plot comparing the input signal u(t), system output y(t), and optional intermediate stage signal y1(t)."></canvas>
                 <div class="position-absolute bottom-0 start-0 m-2 px-2 py-0 bg-white bg-opacity-75 rounded border" style="pointer-events: none; font-size: 0.72rem;">
                     <span class="text-primary fw-bold">━ Output <em>y(t)</em></span>
                     <span class="ms-2 text-warning fw-bold">╌╌ Input <em>u(t)</em></span>
@@ -259,7 +259,7 @@
         <!-- Educational Insight Card -->
         <div class="p-2 px-3 bg-light rounded border" id="tf-analysis-card">
             <div class="d-flex align-items-start gap-2">
-                <i class="bi bi-lightbulb-fill text-warning fs-5 mt-0"></i>
+                <i class="bi bi-lightbulb-fill text-warning fs-5 mt-0" aria-hidden="true"></i>
                 <div>
                     <strong id="tf-analysis-title" class="d-block text-dark small">1st-Order Exponential Lag</strong>
                     <p id="tf-analysis-desc" class="small text-muted mb-0" style="font-size: 0.8rem; line-height: 1.4;">

@@ -22,90 +22,42 @@ import "../../public/static/css/course_home_pages.css"
        .border-blue {
                border: 6px solid #13294B;
        }
-
-       .course-topics-list {
-              padding-left: 1.5rem;
-       }
-       .course-topics-list li {
-              margin-bottom: 0.5rem;
-              font-size: 1.18rem;
-              transition: transform 0.2s ease;
-       }
-       .course-topics-list li a {
-              color: var(--bs-body-color, #212529);
-              text-decoration: none;
-              padding: 4px 10px;
-              border-radius: 6px;
-              display: inline-block;
-              transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-       }
-       .course-topics-list li:hover {
-              transform: translateX(6px);
-       }
-       .course-topics-list li::marker {
-              font-weight: 700;
-              color: var(--bs-body-color, #212529);
-              transition: color 0.2s ease;
-       }
-       .course-topics-list li:hover::marker {
-              color: var(--illini-orange, #ff5f05);
-       }
-       .course-topics-list li:hover a {
-              color: var(--illini-orange, #ff5f05) !important;
-              background-color: rgba(255, 95, 5, 0.08);
-              font-weight: 600;
-              box-shadow: 0 2px 6px rgba(255, 95, 5, 0.15);
-       }
-       .course-topics-list li a:focus-visible {
-              outline: 2px solid var(--illini-orange, #ff5f05);
-              outline-offset: 3px;
-              color: var(--illini-orange, #ff5f05) !important;
-       }
 </style>
 
 <Layout title="Signals and Systems">
-    <!-- Change the above and below to your course name-->
-  <h1>
-    <strong>Signals and Systems</strong>
-  </h1>
-  <section class="mt-sm-4 mt-2">
-    <ol class="course-topics-list">
-     <li><a href="/signals/introduction_to_signals_and_systems?origin=coursemenu">Introduction to Signals and Systems</a></li>
-     <li><a href="/signals/time_domain?origin=coursemenu">Time Domain</a></li>
-     <li><a href="/signals/fourier_transform?origin=coursemenu">Fourier Transform and Frequency Domain</a></li> 
-     <li><a href="/signals/filters?origin=coursemenu">Filtering</a></li> 
-     <li><a href="/signals/underconstruction_page?origin=coursemenu&topic=snr">Signal to Noise Ratio (SNR)</a></li>
-     <li><a href="/signals/convolution?origin=coursemenu">Convolution</a></li> 
-     <li><a href="/signals/laplace?origin=coursemenu">Laplace Transform</a></li>
-     <li><a href="/signals/transfer_functions?origin=coursemenu">Transfer Functions and System Response</a></li>
-     <li><a href="/signals/stability?origin=coursemenu">System Stability</a></li>
-     <li><a href="/signals/circuits?origin=coursemenu">Circuits</a></li>
-    </ol>
-  </section>
-
+  <h1><strong>Signals and Systems</strong></h1>
 
 <div style="height:40px"></div>
 
-  <h2 class="site-title">Faculty Authors:</h2>
-  <div style="height:10px"></div>
+<section class="mt-sm-4 mt-2">
+  <ol>
+   <li><a href="/signals/introduction_to_signals_and_systems?origin=coursemenu">Introduction to Signals and Systems</a></li>
+   <li><a href="/signals/time_domain?origin=coursemenu">Time Domain</a></li>
+   <li><a href="/signals/fourier_transform?origin=coursemenu">Fourier Transform and Frequency Domain</a></li>
+   <li><a href="/signals/filters?origin=coursemenu">Filtering</a></li>
+   <li><a href="/signals/signal_to_noise_ratio?origin=coursemenu">Signal to Noise Ratio (SNR)</a></li>
+   <li><a href="/signals/convolution?origin=coursemenu">Convolution</a></li>
+   <li><a href="/signals/laplace?origin=coursemenu">Laplace Transform</a></li>
+   <li><a href="/signals/transfer_functions?origin=coursemenu">Transfer Functions and System Response</a></li>
+   <li><a href="/signals/stability?origin=coursemenu">System Stability</a></li>
+   <li><a href="/signals/circuits?origin=coursemenu">Circuits</a></li>
+  </ol>
+</section>
+
+<div style="height:40px"></div>
+
+<h2 class="site-title">Faculty Authors:</h2>
+<div style="height:10px"></div>
 
   <div>
       <ul class="list-unstyled d-flex flex-wrap text-center mb-1 ml-4">
-              <li class="me-5 text-center">
+              <li class="me-4 text-center">
                     <a href="https://bioengineering.illinois.edu/people/aansari2">
-                    <img class="border-orange small-img rounded-circle" src="/signals/Ali Ansari.jpg" />
+                    <img class="border-orange small-img rounded-circle" src="/signals/Ali Ansari.jpg" alt="Portrait of Dr. Ali Ansari" />
                     </a>
                     <h2 style="font-size:20px" class="site-title mt-2">Ali Ansari</h2>
               </li>
       </ul>
   </div>
 
-<!-- <section class="mt-sm-4 mt-2">
-  <h3 class="fw-bold w-100">Helpful links:</h3>
-  <p>Coming soon!</p>
-  <ul>
-    <li><a href="https://bioengineering.illinois.edu"></a></li>
-  </ul>
-</section> -->
-</div>
 </Layout>

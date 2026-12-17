@@ -305,6 +305,22 @@ ol li:hover::marker{
 .dropdown-toggle::after{
     font-size: 1.2rem !important;
     }
+
+/* Signals & Systems (BIOE 205) dropdown only: 2-column layout (1-5 and 6-10) so all items incl. Circuits stay visible */
+#mainnav-signals {
+    min-width: min(640px, 92vw);
+    max-height: calc(100vh - 90px);
+    overflow-y: auto;
+    }
+
+#mainnav-signals .course-menu {
+    margin-bottom: 0;
+    padding-left: 1.5rem;
+    }
+
+#mainnav-signals .course-menu li a {
+    line-height: 1.35;
+    }
 </style>
 
 <header >
@@ -491,25 +507,29 @@ ol li:hover::marker{
 </li>
 
 <li class="dropdown mega nav-item"  class-value="signals">
-    <a class="nav-link dropdown-toggle" aria-haspopup="true" aria-expanded="false" aria-label="About" class-value="signals">
+    <a class="nav-link dropdown-toggle" aria-haspopup="true" aria-expanded="false" aria-label="Signals and Systems" class-value="signals">
         <span>Signals and Systems</span>
     </a>
-    <div class="dropdown-menu tile-list px-2" id="mainnav-signals">
+    <div class="dropdown-menu tile-list px-3 py-2" id="mainnav-signals" style="min-width: min(640px, 92vw); max-height: calc(100vh - 90px); overflow-y: auto;">
         <div class="d-flex">
             <section class="tile menu white-box col">
-            <h2><a href="/signals" aria-label="About">Signals and Systems</a></h2>
-                <ol style="column-fill: balance;" class="course-menu control-menu">
-                    <li><a href="/signals/introduction_to_signals_and_systems?origin=coursemenu">Introduction to Signals and Systems</a></li>
-                    <li><a href="/signals/time_domain?origin=coursemenu">Time Domain</a></li>
-                    <li><a href="/signals/fourier_transform?origin=coursemenu">Fourier Transform and Frequency Domain</a></li>
-                    <li><a href="/signals/filters?origin=coursemenu">Filtering</a></li>
-                    <li><a href="/signals/underconstruction_page?origin=coursemenu&topic=snr">Signal to Noise Ratio (SNR)</a></li>
-                    <li><a href="/signals/convolution?origin=coursemenu">Convolution</a></li>
-                    <li><a href="/signals/laplace?origin=coursemenu">Laplace Transform</a></li>
-                    <li><a href="/signals/transfer_functions?origin=coursemenu">Transfer Functions and System Response</a></li>
-                    <li><a href="/signals/stability?origin=coursemenu">System Stability</a></li>
-                    <li><a href="/signals/circuits?origin=coursemenu">Circuits</a></li>
-                </ol>
+            <h2><a href="/signals" aria-label="Signals and Systems">Signals and Systems</a></h2>
+                <div class="d-flex flex-column flex-sm-row gap-sm-4">
+                    <ol class="course-menu control-menu flex-fill">
+                        <li><a href="/signals/introduction_to_signals_and_systems?origin=coursemenu">Introduction to Signals and Systems</a></li>
+                        <li><a href="/signals/time_domain?origin=coursemenu">Time Domain</a></li>
+                        <li><a href="/signals/fourier_transform?origin=coursemenu">Fourier Transform and Frequency Domain</a></li>
+                        <li><a href="/signals/filters?origin=coursemenu">Filtering</a></li>
+                        <li><a href="/signals/signal_to_noise_ratio?origin=coursemenu">Signal to Noise Ratio (SNR)</a></li>
+                    </ol>
+                    <ol start="6" class="course-menu control-menu flex-fill">
+                        <li><a href="/signals/convolution?origin=coursemenu">Convolution</a></li>
+                        <li><a href="/signals/laplace?origin=coursemenu">Laplace Transform</a></li>
+                        <li><a href="/signals/transfer_functions?origin=coursemenu">Transfer Functions and System Response</a></li>
+                        <li><a href="/signals/stability?origin=coursemenu">System Stability</a></li>
+                        <li><a href="/signals/circuits?origin=coursemenu">Circuits</a></li>
+                    </ol>
+                </div>
             </section>
         </div>
     </div>

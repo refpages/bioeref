@@ -7,7 +7,7 @@
     <!-- Header -->
     <div class="card-header bg-white border-bottom py-2 px-3 d-flex flex-wrap justify-content-between align-items-center gap-2">
         <div class="d-flex align-items-center gap-2">
-            <i class="bi bi-layers-half text-warning fs-3"></i>
+            <i class="bi bi-layers-half text-warning fs-3" aria-hidden="true"></i>
             <div>
                 <h5 class="mb-0 text-primary fw-bold">Interactive Convolution Lab</h5>
                 <span class="text-muted small">Visualize continuous and discrete &ldquo;flip-and-slide&rdquo; integration: <em>y</em>(<em>t</em>) = (<em>x</em> * <em>h</em>)(<em>t</em>) = &int; <em>x</em>(&tau;)<em>h</em>(<em>t</em> &minus; &tau;)<em>d</em>&tau;</span>
@@ -39,21 +39,21 @@
 
             <div class="d-flex align-items-center gap-2 ms-auto flex-wrap">
                 <button type="button" class="btn btn-sm btn-outline-primary d-inline-flex align-items-center gap-1 px-3 py-1 fw-semibold" id="conv-swap-btn" title="Swap x and h to demonstrate commutativity: x * h = h * x">
-                    <i class="bi bi-arrow-left-right"></i>
+                    <i class="bi bi-arrow-left-right" aria-hidden="true"></i>
                     <span>Swap <em>x</em> &harr; <em>h</em></span>
                 </button>
-                <button type="button" class="btn btn-sm btn-outline-secondary px-2 py-1" id="conv-step-back-btn" title="Step backward">
-                    <i class="bi bi-skip-backward-fill"></i>
+                <button type="button" class="btn btn-sm btn-outline-secondary px-2 py-1" id="conv-step-back-btn" title="Step backward" aria-label="Step backward">
+                    <i class="bi bi-skip-backward-fill" aria-hidden="true"></i>
                 </button>
                 <button type="button" class="btn btn-sm btn-outline-success d-inline-flex align-items-center gap-1 px-3 py-1 fw-bold" id="conv-play-btn" title="Play or pause sliding animation">
-                    <i class="bi bi-play-fill fs-6" id="conv-play-icon"></i>
+                    <i class="bi bi-play-fill fs-6" id="conv-play-icon" aria-hidden="true"></i>
                     <span id="conv-play-text">Play</span>
                 </button>
-                <button type="button" class="btn btn-sm btn-outline-secondary px-2 py-1" id="conv-step-fwd-btn" title="Step forward">
-                    <i class="bi bi-skip-forward-fill"></i>
+                <button type="button" class="btn btn-sm btn-outline-secondary px-2 py-1" id="conv-step-fwd-btn" title="Step forward" aria-label="Step forward">
+                    <i class="bi bi-skip-forward-fill" aria-hidden="true"></i>
                 </button>
-                <button type="button" class="btn btn-sm btn-outline-secondary px-2 py-1" id="conv-reset-btn" title="Reset to start">
-                    <i class="bi bi-arrow-counterclockwise"></i>
+                <button type="button" class="btn btn-sm btn-outline-secondary px-2 py-1" id="conv-reset-btn" title="Reset to start" aria-label="Reset to start">
+                    <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i>
                 </button>
             </div>
         </div>
@@ -62,7 +62,7 @@
         <div class="p-3 rounded-3 border bg-light mb-3">
             <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
                 <div class="d-flex align-items-center gap-2">
-                    <i class="bi bi-arrows-expand text-primary fs-5"></i>
+                    <i class="bi bi-arrows-expand text-primary fs-5" aria-hidden="true"></i>
                     <span class="fw-bold text-dark fs-6" id="conv-time-label">Shift Parameter (<em>n</em>):</span>
                     <span class="badge bg-primary text-white font-monospace px-2 py-1 fs-6 fw-bold" id="conv-time-val">
                         Day n = 3
@@ -85,11 +85,11 @@
                 </div>
             </div>
 
-            <input type="range" class="form-range w-100" id="conv-time-slider" min="1" max="7" step="1" value="3">
+            <input type="range" class="form-range w-100" id="conv-time-slider" min="1" max="7" step="1" value="3" aria-label="Convolution shift parameter">
 
             <div class="d-flex justify-content-between text-muted mt-1" style="font-size: 0.8rem;">
                 <span class="fw-semibold" id="conv-time-min-label">Day 1</span>
-                <span class="fst-italic text-secondary d-none d-md-inline"><i class="bi bi-info-circle me-1"></i>Drag slider or click &amp; drag directly on either plot below</span>
+                <span class="fst-italic text-secondary d-none d-md-inline"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>Drag slider or click &amp; drag directly on either plot below</span>
                 <span class="fw-semibold" id="conv-time-max-label">Day 7</span>
             </div>
         </div>
@@ -101,19 +101,19 @@
                 <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
                     <div class="d-flex align-items-center gap-2">
                         <span class="fw-bold text-dark fs-6">
-                            <i class="bi bi-sliders text-primary me-1"></i> 1. Flip &amp; Slide Stage (&tau; Space)
+                            <i class="bi bi-sliders text-primary me-1" aria-hidden="true"></i> 1. Flip &amp; Slide Stage (&tau; Space)
                         </span>
                     </div>
 
                     <div class="d-flex flex-wrap align-items-center gap-2">
                         <span class="badge bg-primary-subtle text-primary border border-primary px-2 py-1 fw-semibold" id="conv-legend-x-badge">
-                            <i class="bi bi-circle-fill me-1" style="font-size: 0.55rem;"></i><span id="conv-x-legend-text">Input x[k]</span>
+                            <i class="bi bi-circle-fill me-1" style="font-size: 0.55rem;" aria-hidden="true"></i><span id="conv-x-legend-text">Input x[k]</span>
                         </span>
                         <span class="badge bg-danger-subtle text-danger border border-danger px-2 py-1 fw-semibold" id="conv-legend-h-badge">
-                            <i class="bi bi-square-fill me-1" style="font-size: 0.55rem;"></i><span id="conv-h-legend-text">Sliding h[n &minus; k]</span>
+                            <i class="bi bi-square-fill me-1" style="font-size: 0.55rem;" aria-hidden="true"></i><span id="conv-h-legend-text">Sliding h[n &minus; k]</span>
                         </span>
                         <span class="badge bg-success-subtle text-success border border-success px-2 py-1 fw-semibold">
-                            <i class="bi bi-check-circle-fill me-1" style="font-size: 0.55rem;"></i>Overlap (<em>x</em> &times; <em>h</em>)
+                            <i class="bi bi-check-circle-fill me-1" style="font-size: 0.55rem;" aria-hidden="true"></i>Overlap (<em>x</em> &times; <em>h</em>)
                         </span>
                         <span class="badge bg-white text-secondary font-monospace border px-2 py-1" id="conv-tau-cursor">
                             &tau; = 0.00
@@ -122,9 +122,9 @@
                 </div>
 
                 <div class="canvas-wrapper position-relative" style="height: 250px;">
-                    <canvas id="conv-tau-canvas" class="w-100 h-100 rounded border bg-white shadow-sm" style="cursor: grab; touch-action: none;"></canvas>
+                    <canvas id="conv-tau-canvas" class="w-100 h-100 rounded border bg-white shadow-sm" style="cursor: grab; touch-action: none;" role="img" aria-label="Flip-and-slide convolution plot in the tau or k domain showing the fixed signal x, flipped sliding signal h, and overlapping product region."></canvas>
                     <div class="position-absolute top-0 end-0 m-2 px-2 py-1 bg-white bg-opacity-90 rounded border shadow-sm d-none d-md-block" style="pointer-events: none; font-size: 0.75rem;">
-                        <span class="text-secondary fw-semibold"><i class="bi bi-arrows-expand me-1 text-primary"></i>Click &amp; drag orange signal</span>
+                        <span class="text-secondary fw-semibold"><i class="bi bi-arrows-expand me-1 text-primary" aria-hidden="true"></i>Click &amp; drag orange signal</span>
                     </div>
                 </div>
             </div>
@@ -134,16 +134,16 @@
                 <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
                     <div class="d-flex align-items-center gap-2">
                         <span class="fw-bold text-dark fs-6">
-                            <i class="bi bi-graph-up text-success me-1"></i> 2. Convolution Output: <em>y</em>(<em>t</em>) = (<em>x</em> * <em>h</em>)(<em>t</em>)
+                            <i class="bi bi-graph-up text-success me-1" aria-hidden="true"></i> 2. Convolution Output: <em>y</em>(<em>t</em>) = (<em>x</em> * <em>h</em>)(<em>t</em>)
                         </span>
                     </div>
 
                     <div class="d-flex flex-wrap align-items-center gap-2">
                         <span class="badge bg-success-subtle text-success border border-success px-2 py-1 fw-semibold">
-                            <i class="bi bi-circle-fill me-1" style="font-size: 0.55rem;"></i>Convolution Curve <em>y</em>
+                            <i class="bi bi-circle-fill me-1" style="font-size: 0.55rem;" aria-hidden="true"></i>Convolution Curve <em>y</em>
                         </span>
                         <span class="badge bg-danger-subtle text-danger border border-danger px-2 py-1 fw-semibold">
-                            <i class="bi bi-record-circle-fill me-1" style="font-size: 0.55rem;"></i>Active Point
+                            <i class="bi bi-record-circle-fill me-1" style="font-size: 0.55rem;" aria-hidden="true"></i>Active Point
                         </span>
                         <span class="badge bg-white text-secondary font-monospace border px-2 py-1" id="conv-y-cursor">
                             y = 0.00
@@ -152,7 +152,7 @@
                 </div>
 
                 <div class="canvas-wrapper position-relative" style="height: 250px;">
-                    <canvas id="conv-time-canvas" class="w-100 h-100 rounded border bg-white shadow-sm" style="cursor: crosshair; touch-action: none;"></canvas>
+                    <canvas id="conv-time-canvas" class="w-100 h-100 rounded border bg-white shadow-sm" style="cursor: crosshair; touch-action: none;" role="img" aria-label="Convolution output plot displaying the resulting waveform y(t) or y[n] with the active shift position highlighted."></canvas>
                 </div>
             </div>
         </div>
@@ -161,7 +161,7 @@
         <div id="conv-calc-card" class="p-3 rounded-3 border bg-light mb-3 shadow-sm">
             <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
                 <span class="fw-bold text-primary fs-6 d-flex align-items-center gap-2">
-                    <i class="bi bi-calculator-fill text-warning fs-5"></i>
+                    <i class="bi bi-calculator-fill text-warning fs-5" aria-hidden="true"></i>
                     <span id="conv-calc-title">Step-by-Step Multiplication &amp; Summation:</span>
                 </span>
                 <span class="badge bg-success text-white font-monospace px-3 py-1 fs-6 fw-bold" id="conv-calc-result-badge">

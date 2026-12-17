@@ -45,19 +45,17 @@ import FourierSimulator from "../../components/FourierSimulator.astro"
     <p>We do so through the following equation:</p>
     <DisplayEquation title="Fourier Transform Equation" background="True" equation='H(\\omega) = \\int_{-\\infty}^\\infty f(t)e^{-j2\\pi\\omega t} dt'/>
     <Example title="Solving for Fourier Series Coefficients" solution="True">
-      <div class="d-flex flex-row">
-        <Row>
-          <Col values="12 md-4">
-            <p>
-              Find the magnitude and frequency plot, the first four coefficients, and <InlineEquation title="" equation="C_0"/>, <InlineEquation title="" equation="C_m"/>, and <InlineEquation title="" equation="0_m"/> for these coefficients.
-            </p>
-          </Col>
-          <Col values="12 md-8"> 
-            <Image id="exfourier" src="/signals/exfourier.png" width='4'></Image>
-            <InlineEquation title="" equation="x(t)= \\begin{cases} &-t,\\ t<0.5\\\\  &0,\\ 0.5\\leq t<1\\\\ \\end{cases}"/>
-          </Col>
-        </Row>
-      </div>
+      <Row>
+        <Col values="12 md-5">
+          <p>
+            Find the magnitude and frequency plot, the first four coefficients, and <InlineEquation title="" equation="C_0"/>, <InlineEquation title="" equation="C_m"/>, and <InlineEquation title="" equation="0_m"/> for these coefficients.
+          </p>
+        </Col>
+        <Col values="12 md-7"> 
+          <Image id="exfourier" src="/signals/exfourier.png" width='5' alt="Piecewise signal x(t) decreasing linearly from 0 to -0.5 for t between 0 and 0.5, jumping back to 0 at t = 0.5, and remaining 0 for t between 0.5 and 1."></Image>
+          <InlineEquation title="" equation="x(t)= \\begin{cases} &-t,\\ t<0.5\\\\  &0,\\ 0.5\\leq t<1\\\\ \\end{cases}"/>
+        </Col>
+      </Row>
       <div slot="solution">
         <p>
           Begin with the equation for <InlineEquation title="" equation="b_m"/>:
@@ -71,10 +69,10 @@ import FourierSimulator from "../../components/FourierSimulator.astro"
   
   <SubSection title="Frequency Domain" id="Frequency Domain">
     <p>Fourier transforms allow us to plot signals in the frequency domain. Frequency domain or Fourier plots show us the amplitude of every frequency of sinusoid that makes up a signal. </p>
-    <Image src="/signals/timeexample.png"><span class="fw-bold">Figure 1.</span> A time domain plot. The blue signal has a frequency of 0.2Hz and an amplitude of 5V. The red signal has a frequency of 0.5Hz and an amplitude of 1.5V. The green signal has a frequency of 1Hz and an amplitude of 2V.</Image>
-    <Image src="/signals/combinedtimeexample.png"><span class="fw-bold">Figure 2.</span> The linear combination of the three signals above. Many biological signals overlap like this.</Image>
+    <Image src="/signals/timeexample.png" width="6" alt="Time-domain plot of three overlapping sine waves: a blue wave with amplitude 5 and period 5 s (0.2 Hz), a red wave with amplitude 1.5 and period 2 s (0.5 Hz), and a green wave with amplitude 2 and period 1 s (1 Hz)."><span class="fw-bold">Figure 1.</span> A time domain plot. The blue signal has a frequency of 0.2Hz and an amplitude of 5V. The red signal has a frequency of 0.5Hz and an amplitude of 1.5V. The green signal has a frequency of 1Hz and an amplitude of 2V.</Image>
+    <Image src="/signals/combinedtimeexample.png" alt="Time-domain plot of the composite black waveform formed by summing the three sinusoids, repeating every 10 seconds with peaks reaching about plus and minus 8."><span class="fw-bold">Figure 2.</span> The linear combination of the three signals above. Many biological signals overlap like this.</Image>
     <p>As multiple frequencies overlap within one signal, it becomes more and more difficult to discern the individual characteristics of each frequency. The signal looks messy now and its attributes cannot be easily determined by eye.</p>
-    <Image src="/signals/frequencyexample.png"><span class="fw-bold">Figure 3.</span> A frequency domain plot of the time domain signal above, the x-axis now represents frequency in Hz.</Image>
+    <Image src="/signals/frequencyexample.png" alt="Frequency-domain magnitude plot with three discrete vertical lines: blue at 0.2 Hz with height 5, red at 0.5 Hz with height 1.5, and green at 1 Hz with height 2."><span class="fw-bold">Figure 3.</span> A frequency domain plot of the time domain signal above, the x-axis now represents frequency in Hz.</Image>
     <p>Notice that the three peaks still describe the amplitude and frequency of the signals in Figure 1. There are only three straight lines because no noise and no other frequencies are present. No matter how messy a signal looks in the time domain, the frequency domain plot easily decomposes the signal into its component parts. When noise and non-discrete frequencies are added, frequency domain plots can look messy too, but more tools exist to interpret frequency plots such as power spectrum, Bode plots, and <a href="/signals/filters">filters</a>.</p>
     <p>By breaking down a signal this way, we are able to identify frequencies with large amplitudes that influence the signal a lot, or components of noise that might be filtered out. This domain is the most useful for assessing what the impact of transformations from systems may have, and allows us to simplify math when we do <a href="/signals/convolution">convolutions</a>.</p>
   </SubSection>
@@ -86,12 +84,12 @@ import FourierSimulator from "../../components/FourierSimulator.astro"
 
     <div class="d-flex justify-content-between align-items-center mt-4 pt-3 border-top">
         <a href="/signals/time_domain?origin=coursemenu" class="btn btn-outline-primary d-inline-flex align-items-center gap-2">
-            <i class="bi bi-arrow-left"></i>
+            <i class="bi bi-arrow-left" aria-hidden="true"></i>
             <span>Previous: Time Domain</span>
         </a>
         <a href="/signals/filters?origin=coursemenu" class="btn btn-outline-primary d-inline-flex align-items-center gap-2">
             <span>Next: Filtering</span>
-            <i class="bi bi-arrow-right"></i>
+            <i class="bi bi-arrow-right" aria-hidden="true"></i>
         </a>
     </div>
 </Layout>

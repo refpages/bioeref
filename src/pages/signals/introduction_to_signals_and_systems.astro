@@ -33,7 +33,7 @@ import DisplayTable from "../../components/DisplayTable.astro"
     <Section title="Introduction to Signals and Systems" id="Introduction to Signals and Systems"/>
     <SubSection title="Defining a Signal in Bioengineering" id="Defining a Signal in Bioengineering">
         <p>In a general sense, signals are sets of data points that vary over a domain, usually <a href="/signals/time_domain?origin=coursemenu">time</a> or <a href="/signals/fourier_transform?origin=coursemenu">frequency</a>, which encodes information about a system. In bioengineering, we will be envisioning biological processes and other points of interest as a set of information, which we call signals, that will then be sent as inputs to other objects, which we call systems, in which they can be transformed into outputs.</p>
-        <Image src="/signals/BlockDiagramEx.png"><span class="fw-bold">Figure 1.</span> An example of a system that processes and filters a signal.</Image>
+        <Image src="/signals/BlockDiagramEx.png" width="6" alt="Biomedical signal processing block diagram showing a noisy input signal entering a Sensor (Electrode), Amplifier, and Filter, then a summing junction with negative feedback from two parallel Controller blocks whose outputs are added to produce a smoother output waveform."><span class="fw-bold">Figure 1.</span> An example of a system that processes and filters a signal.</Image>
         <p>We can modify and interpret the information in signals using mathematical methods we already know to predict how an input will transform when put through defined systems, or allow us to design the system to modify signals in specific ways.</p>
     </SubSection>
     
@@ -46,7 +46,7 @@ import DisplayTable from "../../components/DisplayTable.astro"
     <div class="d-flex justify-content-end mt-4 pt-3 border-top">
         <a href="/signals/time_domain?origin=coursemenu" class="btn btn-outline-primary d-inline-flex align-items-center gap-2">
             <span>Next: Time Domain</span>
-            <i class="bi bi-arrow-right"></i>
+            <i class="bi bi-arrow-right" aria-hidden="true"></i>
         </a>
     </div>
 </Layout>

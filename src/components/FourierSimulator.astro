@@ -7,7 +7,7 @@
     <!-- Header -->
     <div class="card-header bg-white border-bottom py-2 px-3 d-flex flex-wrap justify-content-between align-items-center gap-2">
         <div class="d-flex align-items-center gap-2">
-            <i class="bi bi-bar-chart-steps text-warning fs-4"></i>
+            <i class="bi bi-bar-chart-steps text-warning fs-4" aria-hidden="true"></i>
             <div>
                 <h5 class="mb-0 text-primary fw-bold">Fourier Transform & Frequency Domain Lab</h5>
                 <span class="text-muted small" style="font-size: 0.78rem;">Decompose composite time signals into their frequency spectrum (|X(f)|).</span>
@@ -50,11 +50,11 @@
 
             <div class="d-flex align-items-center gap-1 ms-auto">
                 <button type="button" class="btn btn-sm btn-outline-success d-inline-flex align-items-center gap-1 px-2 py-1" id="ft-play-btn" title="Animate time sweep">
-                    <i class="bi bi-play-fill" id="ft-play-icon"></i>
+                    <i class="bi bi-play-fill" id="ft-play-icon" aria-hidden="true"></i>
                     <span id="ft-play-text" class="small">Play</span>
                 </button>
-                <button type="button" class="btn btn-sm btn-outline-secondary px-2 py-1" id="ft-reset-btn" title="Reset parameters">
-                    <i class="bi bi-arrow-counterclockwise"></i>
+                <button type="button" class="btn btn-sm btn-outline-secondary px-2 py-1" id="ft-reset-btn" title="Reset parameters" aria-label="Reset parameters">
+                    <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i>
                 </button>
             </div>
         </div>
@@ -65,7 +65,7 @@
             <div id="ft-time-card" class="p-2 rounded-3 border bg-light position-relative">
                 <div class="d-flex justify-content-between align-items-center px-1 mb-1" style="font-size: 0.82rem;">
                     <span class="fw-bold text-dark">
-                        <i class="bi bi-activity text-primary me-1"></i> Time Domain: <em>x</em>(<em>t</em>)
+                        <i class="bi bi-activity text-primary me-1" aria-hidden="true"></i> Time Domain: <em>x</em>(<em>t</em>)
                     </span>
                     <span class="badge bg-white text-secondary font-monospace border" id="ft-time-cursor">
                         t = 0.00 s | x(t) = 0.00 V
@@ -73,7 +73,7 @@
                 </div>
 
                 <div class="canvas-wrapper position-relative" style="height: 190px;">
-                    <canvas id="ft-time-canvas" class="w-100 h-100 rounded border bg-white" style="cursor: crosshair; touch-action: none;"></canvas>
+                    <canvas id="ft-time-canvas" class="w-100 h-100 rounded border bg-white" style="cursor: crosshair; touch-action: none;" role="img" aria-label="Time-domain plot showing the composite waveform x(t) and optional individual sinusoidal components."></canvas>
                     <div class="position-absolute bottom-0 start-0 m-2 px-2 py-0 bg-white bg-opacity-75 rounded border" style="pointer-events: none; font-size: 0.72rem;">
                         <span class="text-primary fw-bold" id="ft-composite-legend">━ Combined x(t)</span>
                         <span id="ft-components-legend" class="ms-2 text-muted">╌╌ Components</span>
@@ -85,7 +85,7 @@
             <div id="ft-freq-card" class="p-2 rounded-3 border bg-light position-relative">
                 <div class="d-flex justify-content-between align-items-center px-1 mb-1" style="font-size: 0.82rem;">
                     <span class="fw-bold text-dark">
-                        <i class="bi bi-bar-chart-fill text-warning me-1"></i> Frequency Domain: |<em>X</em>(<em>f</em>)|
+                        <i class="bi bi-bar-chart-fill text-warning me-1" aria-hidden="true"></i> Frequency Domain: |<em>X</em>(<em>f</em>)|
                     </span>
                     <span class="badge bg-white text-secondary font-monospace border" id="ft-freq-cursor">
                         f = 0.00 Hz | |X(f)| = 0.00 V
@@ -93,7 +93,7 @@
                 </div>
 
                 <div class="canvas-wrapper position-relative" style="height: 190px;">
-                    <canvas id="ft-freq-canvas" class="w-100 h-100 rounded border bg-white" style="cursor: crosshair; touch-action: none;"></canvas>
+                    <canvas id="ft-freq-canvas" class="w-100 h-100 rounded border bg-white" style="cursor: crosshair; touch-action: none;" role="img" aria-label="Frequency-domain magnitude spectrum plot |X(f)| showing discrete frequency stems or spectral envelope in Hertz."></canvas>
                     <div class="position-absolute bottom-0 end-0 m-2 px-2 py-0 bg-white bg-opacity-75 rounded border" style="pointer-events: none; font-size: 0.72rem;">
                         <span class="text-danger fw-bold">● Frequency Stems (Hz)</span>
                     </div>
@@ -110,17 +110,17 @@
                     <div class="p-2 rounded border bg-light h-100">
                         <div class="d-flex justify-content-between align-items-center mb-1">
                             <span class="small fw-bold text-primary" style="font-size: 0.82rem;">
-                                <i class="bi bi-circle-fill me-1" style="font-size: 0.55rem; color: #0d6efd;"></i>Tone 1 (Blue)
+                                <i class="bi bi-circle-fill me-1" style="font-size: 0.55rem; color: #0d6efd;" aria-hidden="true"></i>Tone 1 (Blue)
                             </span>
                             <span class="badge bg-white text-dark border font-monospace px-1 py-0" id="ft-t1-badge">0.2 Hz | 5.0 V</span>
                         </div>
                         <div class="d-flex align-items-center gap-1 mb-1">
                             <span class="small text-muted" style="font-size: 0.75rem; width: 38px;">Freq:</span>
-                            <input type="range" class="form-range" id="ft-t1-freq" min="0.1" max="2.0" step="0.05" value="0.2">
+                            <input type="range" class="form-range" id="ft-t1-freq" min="0.1" max="2.0" step="0.05" value="0.2" aria-label="Tone 1 frequency (Hz)">
                         </div>
                         <div class="d-flex align-items-center gap-1">
                             <span class="small text-muted" style="font-size: 0.75rem; width: 38px;">Amp:</span>
-                            <input type="range" class="form-range" id="ft-t1-amp" min="0.0" max="6.0" step="0.25" value="5.0">
+                            <input type="range" class="form-range" id="ft-t1-amp" min="0.0" max="6.0" step="0.25" value="5.0" aria-label="Tone 1 amplitude (V)">
                         </div>
                     </div>
                 </div>
@@ -130,17 +130,17 @@
                     <div class="p-2 rounded border bg-light h-100">
                         <div class="d-flex justify-content-between align-items-center mb-1">
                             <span class="small fw-bold text-danger" style="font-size: 0.82rem;">
-                                <i class="bi bi-circle-fill me-1" style="font-size: 0.55rem; color: #dc3545;"></i>Tone 2 (Red)
+                                <i class="bi bi-circle-fill me-1" style="font-size: 0.55rem; color: #dc3545;" aria-hidden="true"></i>Tone 2 (Red)
                             </span>
                             <span class="badge bg-white text-dark border font-monospace px-1 py-0" id="ft-t2-badge">0.5 Hz | 1.5 V</span>
                         </div>
                         <div class="d-flex align-items-center gap-1 mb-1">
                             <span class="small text-muted" style="font-size: 0.75rem; width: 38px;">Freq:</span>
-                            <input type="range" class="form-range" id="ft-t2-freq" min="0.1" max="2.0" step="0.05" value="0.5">
+                            <input type="range" class="form-range" id="ft-t2-freq" min="0.1" max="2.0" step="0.05" value="0.5" aria-label="Tone 2 frequency (Hz)">
                         </div>
                         <div class="d-flex align-items-center gap-1">
                             <span class="small text-muted" style="font-size: 0.75rem; width: 38px;">Amp:</span>
-                            <input type="range" class="form-range" id="ft-t2-amp" min="0.0" max="6.0" step="0.25" value="1.5">
+                            <input type="range" class="form-range" id="ft-t2-amp" min="0.0" max="6.0" step="0.25" value="1.5" aria-label="Tone 2 amplitude (V)">
                         </div>
                     </div>
                 </div>
@@ -150,17 +150,17 @@
                     <div class="p-2 rounded border bg-light h-100">
                         <div class="d-flex justify-content-between align-items-center mb-1">
                             <span class="small fw-bold text-success" style="font-size: 0.82rem;">
-                                <i class="bi bi-circle-fill me-1" style="font-size: 0.55rem; color: #198754;"></i>Tone 3 (Green)
+                                <i class="bi bi-circle-fill me-1" style="font-size: 0.55rem; color: #198754;" aria-hidden="true"></i>Tone 3 (Green)
                             </span>
                             <span class="badge bg-white text-dark border font-monospace px-1 py-0" id="ft-t3-badge">1.0 Hz | 2.0 V</span>
                         </div>
                         <div class="d-flex align-items-center gap-1 mb-1">
                             <span class="small text-muted" style="font-size: 0.75rem; width: 38px;">Freq:</span>
-                            <input type="range" class="form-range" id="ft-t3-freq" min="0.1" max="2.0" step="0.05" value="1.0">
+                            <input type="range" class="form-range" id="ft-t3-freq" min="0.1" max="2.0" step="0.05" value="1.0" aria-label="Tone 3 frequency (Hz)">
                         </div>
                         <div class="d-flex align-items-center gap-1">
                             <span class="small text-muted" style="font-size: 0.75rem; width: 38px;">Amp:</span>
-                            <input type="range" class="form-range" id="ft-t3-amp" min="0.0" max="6.0" step="0.25" value="2.0">
+                            <input type="range" class="form-range" id="ft-t3-amp" min="0.0" max="6.0" step="0.25" value="2.0" aria-label="Tone 3 amplitude (V)">
                         </div>
                     </div>
                 </div>
@@ -260,7 +260,7 @@
 
             <div class="d-flex align-items-center gap-2">
                 <span class="small text-muted" style="font-size: 0.78rem;">Spectrum:</span>
-                <div class="btn-group btn-group-sm" role="group">
+                <div class="btn-group btn-group-sm" role="group" aria-label="Spectrum display mode">
                     <button type="button" class="btn btn-outline-primary active py-0 px-2" id="ft-view-stem">Stems</button>
                     <button type="button" class="btn btn-outline-primary py-0 px-2" id="ft-view-envelope">Envelope</button>
                 </div>

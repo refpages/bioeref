@@ -7,7 +7,7 @@
     <div class="card-header bg-white border-bottom py-3 d-flex flex-wrap justify-content-between align-items-center gap-2">
         <div>
             <h4 class="mb-1 text-primary fw-bold d-flex align-items-center gap-2">
-                <i class="bi bi-cpu-fill text-warning"></i>
+                <i class="bi bi-cpu-fill text-warning" aria-hidden="true"></i>
                 Interactive System Stability Lab
             </h4>
             <p class="text-muted small mb-0">
@@ -15,7 +15,7 @@
             </p>
         </div>
         <div id="stability-status-badge" class="badge fs-6 px-3 py-2 rounded-pill bg-success-subtle text-success border border-success">
-            <i class="bi bi-check-circle-fill me-1"></i> STABLE (LHP)
+            <i class="bi bi-check-circle-fill me-1" aria-hidden="true"></i> STABLE (LHP)
         </div>
     </div>
 
@@ -24,19 +24,19 @@
             <span class="fw-semibold text-secondary small d-block mb-2">Preset Scenarios:</span>
             <div class="d-flex flex-wrap gap-2" role="group" aria-label="Stability Presets">
                 <button type="button" class="btn btn-sm btn-outline-success preset-btn active" data-sigma="-1.2" data-omega="2.5" data-type="conjugate">
-                    <i class="bi bi-arrow-down-right-circle me-1"></i> Stable: Damped Oscillation
+                    <i class="bi bi-arrow-down-right-circle me-1" aria-hidden="true"></i> Stable: Damped Oscillation
                 </button>
                 <button type="button" class="btn btn-sm btn-outline-success preset-btn" data-sigma="-2.0" data-omega="0.0" data-type="real">
-                    <i class="bi bi-graph-down-arrow me-1"></i> Stable: Pure Exponential Decay
+                    <i class="bi bi-graph-down-arrow me-1" aria-hidden="true"></i> Stable: Pure Exponential Decay
                 </button>
                 <button type="button" class="btn btn-sm btn-outline-warning text-dark preset-btn" data-sigma="0.0" data-omega="3.0" data-type="conjugate">
-                    <i class="bi bi-activity me-1"></i> Marginally Stable: Sustained Oscillation
+                    <i class="bi bi-activity me-1" aria-hidden="true"></i> Marginally Stable: Sustained Oscillation
                 </button>
                 <button type="button" class="btn btn-sm btn-outline-danger preset-btn" data-sigma="0.8" data-omega="2.5" data-type="conjugate">
-                    <i class="bi bi-exclamation-triangle-fill me-1"></i> Unstable: Growing Flutter
+                    <i class="bi bi-exclamation-triangle-fill me-1" aria-hidden="true"></i> Unstable: Growing Flutter
                 </button>
                 <button type="button" class="btn btn-sm btn-outline-danger preset-btn" data-sigma="1.2" data-omega="0.0" data-type="real">
-                    <i class="bi bi-graph-up-arrow me-1"></i> Unstable: Exploding Exponential
+                    <i class="bi bi-graph-up-arrow me-1" aria-hidden="true"></i> Unstable: Exploding Exponential
                 </button>
             </div>
         </div>
@@ -46,7 +46,7 @@
                 <div class="plot-card p-3 rounded-3 border bg-light h-100 d-flex flex-column">
                     <div class="d-flex justify-content-between align-items-center mb-2">
                         <span class="fw-bold text-dark small">
-                            <i class="bi bi-crosshair me-1 text-primary"></i> Complex <em>s</em>-Plane
+                            <i class="bi bi-crosshair me-1 text-primary" aria-hidden="true"></i> Complex <em>s</em>-Plane
                         </span>
                         <span class="badge bg-secondary-subtle text-secondary small font-monospace" id="pole-coords-readout">
                             s = -1.20 &plusmn; 2.50j
@@ -54,7 +54,7 @@
                     </div>
 
                     <div class="canvas-wrapper flex-grow-1 position-relative">
-                        <canvas id="splane-canvas" class="w-100 rounded border bg-white" style="min-height: 290px; height: 290px; touch-action: none; cursor: grab;"></canvas>
+                        <canvas id="splane-canvas" class="w-100 rounded border bg-white" style="min-height: 290px; height: 290px; touch-action: none; cursor: grab;" role="img" aria-label="Interactive complex s-plane plot showing draggable system poles relative to the stable left-half plane, imaginary axis, and unstable right-half plane."></canvas>
                         <div class="plane-legend-overlay position-absolute bottom-0 start-0 m-2 px-2 py-1 bg-white bg-opacity-75 rounded small border" style="pointer-events: none; font-size: 0.72rem;">
                             <span class="text-success fw-bold">◀ Stable (LHP)</span> |
                             <span class="text-warning fw-bold">j&omega;</span> |
@@ -85,7 +85,7 @@
                                 <label class="form-check-label small" for="pair-switch">Conjugate Pair (&plusmn;<em>j</em>&omega;)</label>
                             </div>
                             <button type="button" class="btn btn-sm btn-link text-decoration-none py-0" id="reset-origin-btn">
-                                <i class="bi bi-arrow-counterclockwise"></i> Reset
+                                <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> Reset
                             </button>
                         </div>
                     </div>
@@ -96,7 +96,7 @@
                 <div class="plot-card p-3 rounded-3 border bg-light h-100 d-flex flex-column">
                     <div class="d-flex justify-content-between align-items-center mb-2">
                         <span class="fw-bold text-dark small">
-                            <i class="bi bi-graph-up me-1 text-primary"></i> Impulse Response <em>y</em>(<em>t</em>)
+                            <i class="bi bi-graph-up me-1 text-primary" aria-hidden="true"></i> Impulse Response <em>y</em>(<em>t</em>)
                         </span>
                         <span class="badge bg-secondary-subtle text-secondary small font-monospace" id="equation-readout">
                             y(t) = e<sup>-1.2t</sup> &middot; cos(2.5t)
@@ -104,12 +104,12 @@
                     </div>
 
                     <div class="canvas-wrapper flex-grow-1 position-relative">
-                        <canvas id="response-canvas" class="w-100 rounded border bg-white" style="min-height: 290px; height: 290px;"></canvas>
+                        <canvas id="response-canvas" class="w-100 rounded border bg-white" style="min-height: 290px; height: 290px;" role="img" aria-label="Time-domain impulse response plot y(t) corresponding to the current pole locations."></canvas>
                     </div>
 
                     <div class="mt-3 p-3 bg-white rounded border flex-grow-0" id="analysis-box">
                         <div class="d-flex align-items-start gap-2">
-                            <i class="bi bi-info-circle-fill text-primary fs-5 mt-0" id="analysis-icon"></i>
+                            <i class="bi bi-info-circle-fill text-primary fs-5 mt-0" id="analysis-icon" aria-hidden="true"></i>
                             <div>
                                 <strong id="analysis-title" class="d-block text-dark small">Damped Oscillatory Response</strong>
                                 <p id="analysis-desc" class="small text-muted mb-0" style="font-size: 0.82rem; line-height: 1.4;">

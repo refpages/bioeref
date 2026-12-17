@@ -7,7 +7,7 @@
     <!-- Header -->
     <div class="card-header bg-white border-bottom py-2 px-3 d-flex flex-wrap justify-content-between align-items-center gap-2">
         <div class="d-flex align-items-center gap-2">
-            <i class="bi bi-symmetry-horizontal text-warning fs-4"></i>
+            <i class="bi bi-symmetry-horizontal text-warning fs-4" aria-hidden="true"></i>
             <div>
                 <h5 class="mb-0 text-primary fw-bold">Interactive Laplace Transform Lab</h5>
                 <span class="text-muted small" style="font-size: 0.8rem;">
@@ -61,11 +61,11 @@
                     <button type="button" class="btn btn-outline-secondary lp-view-btn" data-view="splane">s-Plane</button>
                 </div>
                 <button type="button" class="btn btn-sm btn-outline-success d-inline-flex align-items-center gap-1 px-2 py-1 ms-1" id="lp-play-btn" title="Animate sweep">
-                    <i class="bi bi-play-fill" id="lp-play-icon"></i>
+                    <i class="bi bi-play-fill" id="lp-play-icon" aria-hidden="true"></i>
                     <span id="lp-play-text" class="small">Play</span>
                 </button>
-                <button type="button" class="btn btn-sm btn-outline-secondary px-2 py-1" id="lp-reset-btn" title="Reset parameters">
-                    <i class="bi bi-arrow-counterclockwise"></i>
+                <button type="button" class="btn btn-sm btn-outline-secondary px-2 py-1" id="lp-reset-btn" title="Reset parameters" aria-label="Reset parameters">
+                    <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i>
                 </button>
             </div>
         </div>
@@ -76,7 +76,7 @@
             <div class="p-2 rounded-3 border bg-light position-relative" id="lp-time-card">
                 <div class="d-flex justify-content-between align-items-center px-1 mb-1">
                     <span class="fw-bold text-dark small d-flex align-items-center gap-1">
-                        <i class="bi bi-clock-history text-primary"></i>
+                        <i class="bi bi-clock-history text-primary" aria-hidden="true"></i>
                         <span>Time Domain: <strong class="text-primary font-monospace" id="lp-time-eq-inline">f(t) = e<sup>-1.0t</sup> cos(3.5t)</strong></span>
                     </span>
                     <span class="badge bg-white text-secondary font-monospace border" id="lp-time-cursor">
@@ -85,7 +85,7 @@
                 </div>
 
                 <div class="canvas-wrapper position-relative" style="height: 190px;">
-                    <canvas id="lp-time-canvas" class="w-100 h-100 rounded border bg-white" style="cursor: crosshair; touch-action: none;"></canvas>
+                    <canvas id="lp-time-canvas" class="w-100 h-100 rounded border bg-white" style="cursor: crosshair; touch-action: none;" role="img" aria-label="Time-domain plot of the selected signal f(t) and its exponential decay or growth envelope."></canvas>
                     <div class="position-absolute top-0 end-0 m-2 px-2 py-0 bg-white bg-opacity-85 rounded border" style="pointer-events: none; font-size: 0.75rem;">
                         <span class="text-primary fw-bold">━ Signal f(t)</span>
                         <span class="text-warning fw-bold ms-2" id="lp-envelope-legend">╌╌ Envelope &plusmn;e<sup>-at</sup></span>
@@ -97,7 +97,7 @@
             <div class="p-2 rounded-3 border bg-light position-relative" id="lp-splane-card">
                 <div class="d-flex justify-content-between align-items-center px-1 mb-1">
                     <span class="fw-bold text-dark small d-flex align-items-center gap-1">
-                        <i class="bi bi-diagram-3-fill text-warning"></i>
+                        <i class="bi bi-diagram-3-fill text-warning" aria-hidden="true"></i>
                         <span>Complex <em>s</em>-Plane &amp; ROC: <strong class="text-dark font-monospace" id="lp-splane-eq-inline">F(s) = (s + 1.0)/[(s + 1.0)&sup2; + 3.5&sup2;]</strong></span>
                     </span>
                     <span class="badge bg-white text-secondary font-monospace border" id="lp-splane-cursor">
@@ -106,7 +106,7 @@
                 </div>
 
                 <div class="canvas-wrapper position-relative" style="height: 200px;">
-                    <canvas id="lp-splane-canvas" class="w-100 h-100 rounded border bg-white" style="cursor: grab; touch-action: none;"></canvas>
+                    <canvas id="lp-splane-canvas" class="w-100 h-100 rounded border bg-white" style="cursor: grab; touch-action: none;" role="img" aria-label="Interactive complex s-plane diagram displaying draggable poles, the imaginary axis, and the shaded Region of Convergence."></canvas>
                     <div class="position-absolute top-0 end-0 m-2 px-2 py-0 bg-white bg-opacity-85 rounded border" style="pointer-events: none; font-size: 0.75rem;">
                         <span class="text-info fw-bold">■ ROC (Convergence)</span>
                         <span class="text-danger fw-bold ms-2">✕ Pole (Drag!)</span>
@@ -177,7 +177,7 @@
                 <span><strong>Poles:</strong> <span class="text-danger fw-bold font-monospace" id="lp-summary-poles">s = -1.00 &plusmn; 3.50j</span></span>
                 <span><strong>ROC:</strong> <span class="text-success fw-bold font-monospace" id="lp-summary-roc">Re(s) &gt; -1.00</span></span>
                 <span class="badge bg-success-subtle text-success border border-success" id="lp-summary-fourier">
-                    <i class="bi bi-check-circle-fill me-1"></i> Fourier Transform Exists
+                    <i class="bi bi-check-circle-fill me-1" aria-hidden="true"></i> Fourier Transform Exists
                 </span>
             </div>
             <div class="text-muted small text-end flex-grow-1" id="lp-summary-desc">

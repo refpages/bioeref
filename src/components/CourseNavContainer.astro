@@ -1,18 +1,16 @@
 ---
 const { course, page } = Astro.props;
 
-const currentUrl = Astro.url;
-const topicParam = currentUrl.searchParams.get("topic");
-
 const courseMap = {
     signals: {
-        title: "Signals and Systems",
+        title: "Signals & Systems",
+        code: "BIOE 205",
         pages: [
             { id: "introduction_to_signals_and_systems", title: "Introduction to Signals and Systems", href: "/signals/introduction_to_signals_and_systems?origin=coursemenu" },
             { id: "time_domain", title: "Time Domain", href: "/signals/time_domain?origin=coursemenu" },
             { id: "fourier_transform", title: "Fourier Transform and Frequency Domain", href: "/signals/fourier_transform?origin=coursemenu" },
             { id: "filters", title: "Filtering", href: "/signals/filters?origin=coursemenu" },
-            { id: "snr", title: "Signal to Noise Ratio (SNR)", href: "/signals/underconstruction_page?origin=coursemenu&topic=snr" },
+            { id: "signal_to_noise_ratio", title: "Signal to Noise Ratio (SNR)", href: "/signals/signal_to_noise_ratio?origin=coursemenu" },
             { id: "convolution", title: "Convolution", href: "/signals/convolution?origin=coursemenu" },
             { id: "laplace", title: "Laplace Transform", href: "/signals/laplace?origin=coursemenu" },
             { id: "transfer_functions", title: "Transfer Functions and System Response", href: "/signals/transfer_functions?origin=coursemenu" },
@@ -25,140 +23,431 @@ const courseMap = {
 const currentCourseData = course === 'signals' ? courseMap.signals : null;
 ---
 
-<style>
-    #course_nav_container {
-        align-self: start;
-        position: sticky;
-        top: 53px;
-        overflow-y: auto;
-        max-height: 100vh;
-    }
-
-    @media (max-width: 1200px) {
-        #course_nav_container {
-            position: relative;
-            top: 0px;
-        }
-    }
-
-    .course-page-link {
-        font-size: 0.95rem;
-        display: block;
-        padding: 4px 8px;
-        border-radius: 6px;
-        text-decoration: none;
-        transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-        color: var(--text-main, #333);
-    }
-
-    .course-page-link:hover {
-        background-color: rgba(255, 95, 5, 0.08);
-        color: var(--illini-orange, #ff5f05) !important;
-        transform: translateX(4px);
-    }
-
-    .active-course-page {
-        font-weight: 700 !important;
-        color: var(--illini-orange, #ff5f05) !important;
-        background-color: rgba(255, 95, 5, 0.12) !important;
-        border-left: 3px solid var(--illini-orange, #ff5f05);
-        padding-left: 8px !important;
-        box-shadow: 0 1px 3px rgba(255, 95, 5, 0.15);
-    }
-</style>
-
 {currentCourseData && (
-    <div id="course_nav_container" class="d-flex flex-column">
-        <div class="d-flex flex-column align-items-left mb-0 mb-xl-4 pe-2 ps-2 mt-3 w-100">
-            <p class="mb-2 fw-bold h5 text-decoration-underline themed-text">Table of Contents:</p>
-            <button
-                class="btn d-inline-flex align-items-center rounded sidebar-btn p-0 mb-1"
-                data-bs-toggle="collapse"
-                data-bs-target="#coursenav-collapse"
-                aria-expanded="true"
-            >
-                <p class="text-start themed-text my-0 h5 fw-bold text-wrap">{currentCourseData.title}</p>
-            </button>
-            <div id="coursenav-collapse" class="collapse">
-                <ol class="list-group list-group-flush py-0 mb-3" style="list-style-type: none; padding-left: 0;">
-                    {currentCourseData.pages.map((cp, idx) => {
-                        let isActive = false;
-                        if (cp.id === page) {
-                            isActive = true;
-                        } else if (page === "circuits" && cp.id === "circuits") {
-                            isActive = true;
-                        } else if (page === "underconstruction_page" && (cp.id === "snr" || cp.id === "underconstruction_page")) {
-                            isActive = true;
-                        }
+    <>
+        <link rel="stylesheet" href="/static/css/signals_bioe205.css" />
+        <div id="course_nav_container">
+            <div id="signals-floating-menu">
+                <div id="signals-floating-backdrop" aria-hidden="true" hidden></div>
 
-                        return (
-                            <li class="list-group-item py-1 px-1 border-0 bg-transparent">
-                                <a
-                                    class={`course-page-link ${isActive ? 'active-course-page' : 'subsection'}`}
-                                    href={cp.href}
-                                    title={cp.title}
-                                >
-                                    {idx + 1}. {cp.title}
-                                </a>
-                            </li>
-                        );
-                    })}
-                </ol>
+                <nav
+                    id="signals-floating-panel"
+                    aria-label="BIOE 205 navigation menu"
+                    aria-hidden="true"
+                    hidden
+                >
+                    <div class="signals-panel-header">
+                        <div class="signals-panel-header-text">
+                            <span class="signals-panel-eyebrow">{currentCourseData.code}</span>
+                            <h2 class="signals-panel-title">{currentCourseData.title}</h2>
+                        </div>
+                        <button
+                            type="button"
+                            class="signals-panel-close"
+                            aria-label="Close BIOE 205 menu"
+                        >
+                            <i class="bi bi-x-lg" aria-hidden="true"></i>
+                        </button>
+                    </div>
+
+                    <div
+                        class="signals-tablist"
+                        role="tablist"
+                        aria-label="BIOE 205 navigation views"
+                    >
+                        <button
+                            type="button"
+                            id="signals-tab-topics"
+                            class="signals-tab"
+                            role="tab"
+                            aria-selected="true"
+                            aria-controls="signals-tabpanel-topics"
+                            tabindex="0"
+                        >
+                            Course Topics
+                            <span class="signals-tab-count">{currentCourseData.pages.length}</span>
+                        </button>
+                        <button
+                            type="button"
+                            id="signals-tab-outline"
+                            class="signals-tab"
+                            role="tab"
+                            aria-selected="false"
+                            aria-controls="signals-tabpanel-outline"
+                            tabindex="-1"
+                        >
+                            On This Page
+                            <span class="signals-tab-count" id="signals-outline-count" hidden>0</span>
+                        </button>
+                    </div>
+
+                    <div class="signals-panel-body">
+                        <div
+                            id="signals-tabpanel-topics"
+                            class="signals-tabpanel"
+                            role="tabpanel"
+                            aria-labelledby="signals-tab-topics"
+                        >
+                            <ul class="signals-topic-list">
+                                {currentCourseData.pages.map((cp, idx) => {
+                                    const isActive =
+                                        cp.id === page ||
+                                        ((page === "signal_to_noise_ratio" || page === "snr" || page === "underconstruction_page") &&
+                                            cp.id === "signal_to_noise_ratio");
+
+                                    return (
+                                        <li class="signals-topic-item">
+                                            <a
+                                                class={`course-page-link ${isActive ? 'active-course-page' : ''}`}
+                                                href={cp.href}
+                                                title={cp.title}
+                                                aria-current={isActive ? 'page' : undefined}
+                                            >
+                                                <span class="signals-topic-index" aria-hidden="true">{idx + 1}</span>
+                                                <span class="signals-topic-title"> {cp.title}</span>
+                                            </a>
+                                        </li>
+                                    );
+                                })}
+                            </ul>
+                        </div>
+
+                        <div
+                            id="signals-tabpanel-outline"
+                            class="signals-tabpanel"
+                            role="tabpanel"
+                            aria-labelledby="signals-tab-outline"
+                            hidden
+                        >
+                            <ul class="signals-outline-list" id="signals-outline-list"></ul>
+                            <p class="signals-outline-empty" id="signals-outline-empty">
+                                No section links on this page.
+                            </p>
+                        </div>
+                    </div>
+                </nav>
+
+                <button
+                    type="button"
+                    id="signals-floating-toggle"
+                    aria-expanded="false"
+                    aria-controls="signals-floating-panel"
+                    aria-label="Toggle BIOE 205 navigation menu"
+                >
+                    <span class="signals-toggle-icon">
+                        <i class="bi bi-list" aria-hidden="true"></i>
+                    </span>
+                    <span class="signals-toggle-label">BIOE 205 Menu</span>
+                </button>
             </div>
         </div>
-    </div>
+
+        <script is:inline>
+            (function () {
+                function initSignalsFloatingMenu() {
+                    const menuRoot = document.getElementById('signals-floating-menu');
+                    const toggleBtn = document.getElementById('signals-floating-toggle');
+                    const panel = document.getElementById('signals-floating-panel');
+                    const backdrop = document.getElementById('signals-floating-backdrop');
+                    if (!menuRoot || !toggleBtn || !panel || !backdrop) return;
+                    if (menuRoot.dataset.initialized === 'true') return;
+                    menuRoot.dataset.initialized = 'true';
+
+                    const closeBtn = panel.querySelector('.signals-panel-close');
+                    const toggleIcon = toggleBtn.querySelector('.signals-toggle-icon i');
+                    const tabs = Array.from(panel.querySelectorAll('[role="tab"]'));
+                    const tabPanels = Array.from(panel.querySelectorAll('[role="tabpanel"]'));
+                    const outlineList = document.getElementById('signals-outline-list');
+                    const outlineEmpty = document.getElementById('signals-outline-empty');
+                    const outlineCount = document.getElementById('signals-outline-count');
+                    let closingTimer = null;
+
+                    // 1. Sync dark theme state with html[data-bs-theme]
+                    function syncTheme() {
+                        const isDark = document.documentElement.getAttribute('data-bs-theme') === 'dark';
+                        menuRoot.classList.toggle('signals-dark', isDark);
+                    }
+                    syncTheme();
+                    if (typeof MutationObserver !== 'undefined') {
+                        const themeObserver = new MutationObserver(syncTheme);
+                        themeObserver.observe(document.documentElement, {
+                            attributes: true,
+                            attributeFilter: ['data-bs-theme']
+                        });
+                    }
+
+                    // 1b. Anchor top-right floating pill & panel cleanly below the sticky navbar
+                    function syncFloatingTop() {
+                        const nav = document.querySelector('nav.navbar, header.sticky-top, .navbar.sticky-top');
+                        const navBottom = nav ? Math.max(0, nav.getBoundingClientRect().bottom) : 0;
+                        const toggleTop = Math.round(navBottom + 12);
+                        const toggleHeight = toggleBtn.offsetHeight || 40;
+                        const panelTop = Math.round(toggleTop + toggleHeight + 10);
+                        menuRoot.style.setProperty('--sfm-toggle-top', toggleTop + 'px');
+                        menuRoot.style.setProperty('--sfm-panel-top', panelTop + 'px');
+                    }
+                    syncFloatingTop();
+                    window.addEventListener('scroll', syncFloatingTop, { passive: true });
+                    window.addEventListener('resize', syncFloatingTop, { passive: true });
+
+                    // 2. Hide whitespace-only empty sidecard columns in .callout-grid on BIOE 205 pages
+                    function hideEmptyCardColumns() {
+                        const grids = document.querySelectorAll('.container-xxl.has-course-nav .callout-grid');
+                        grids.forEach(function (grid) {
+                            if (grid.children.length < 2) return;
+                            const lastChild = grid.lastElementChild;
+                            if (
+                                lastChild &&
+                                lastChild.children.length === 0 &&
+                                lastChild.textContent.trim() === ''
+                            ) {
+                                lastChild.classList.add('signals-empty-cards');
+                            }
+                        });
+                    }
+                    hideEmptyCardColumns();
+
+                    // 3. Client-side pathname matching for Course Topics active state & aria-current
+                    try {
+                        const currentPath = window.location.pathname.replace(/\/$/, '');
+                        const courseLinks = panel.querySelectorAll('.course-page-link');
+                        let matched = false;
+                        courseLinks.forEach(function (link) {
+                            const linkPath = new URL(link.href, window.location.origin).pathname.replace(/\/$/, '');
+                            if (linkPath === currentPath) matched = true;
+                        });
+                        if (matched) {
+                            courseLinks.forEach(function (link) {
+                                const linkPath = new URL(link.href, window.location.origin).pathname.replace(/\/$/, '');
+                                if (linkPath === currentPath) {
+                                    link.classList.add('active-course-page');
+                                    link.setAttribute('aria-current', 'page');
+                                } else {
+                                    link.classList.remove('active-course-page');
+                                    link.removeAttribute('aria-current');
+                                }
+                            });
+                        }
+                    } catch (e) {
+                        // Fall back to server-rendered active classes
+                    }
+
+                    // 4. Open / close state helpers
+                    function isOpen() {
+                        return panel.classList.contains('is-open');
+                    }
+
+                    function openMenu() {
+                        if (closingTimer !== null) {
+                            window.clearTimeout(closingTimer);
+                            closingTimer = null;
+                        }
+                        panel.hidden = false;
+                        backdrop.hidden = false;
+                        void panel.offsetWidth;
+                        panel.classList.add('is-open');
+                        backdrop.classList.add('is-open');
+                        panel.setAttribute('aria-hidden', 'false');
+                        toggleBtn.setAttribute('aria-expanded', 'true');
+                        if (toggleIcon) {
+                            toggleIcon.classList.remove('bi-list');
+                            toggleIcon.classList.add('bi-x-lg');
+                        }
+                        const activeTab = panel.querySelector('[role="tab"][aria-selected="true"]');
+                        if (activeTab) {
+                            activeTab.focus({ preventScroll: true });
+                        }
+                    }
+
+                    function closeMenu(returnFocus) {
+                        if (closingTimer !== null) {
+                            window.clearTimeout(closingTimer);
+                            closingTimer = null;
+                        }
+                        panel.classList.remove('is-open');
+                        backdrop.classList.remove('is-open');
+                        panel.setAttribute('aria-hidden', 'true');
+                        toggleBtn.setAttribute('aria-expanded', 'false');
+                        if (toggleIcon) {
+                            toggleIcon.classList.remove('bi-x-lg');
+                            toggleIcon.classList.add('bi-list');
+                        }
+                        if (returnFocus) {
+                            toggleBtn.focus({ preventScroll: true });
+                        } else if (panel.contains(document.activeElement) && typeof document.activeElement.blur === 'function') {
+                            document.activeElement.blur();
+                        }
+                        const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                        if (reduceMotion) {
+                            panel.hidden = true;
+                            backdrop.hidden = true;
+                        } else {
+                            closingTimer = window.setTimeout(function () {
+                                closingTimer = null;
+                                if (!isOpen()) {
+                                    panel.hidden = true;
+                                    backdrop.hidden = true;
+                                }
+                            }, 200);
+                        }
+                    }
+
+                    toggleBtn.addEventListener('click', function (event) {
+                        event.stopPropagation();
+                        if (isOpen()) {
+                            closeMenu(true);
+                        } else {
+                            openMenu();
+                        }
+                    });
+
+                    if (closeBtn) {
+                        closeBtn.addEventListener('click', function (event) {
+                            event.stopPropagation();
+                            closeMenu(true);
+                        });
+                    }
+
+                    backdrop.addEventListener('click', function (event) {
+                        event.stopPropagation();
+                        closeMenu(false);
+                    });
+
+                    document.addEventListener('click', function (event) {
+                        if (!isOpen()) return;
+                        if (!panel.contains(event.target) && !toggleBtn.contains(event.target)) {
+                            closeMenu(false);
+                        }
+                    });
+
+                    document.addEventListener('keydown', function (event) {
+                        if (event.key === 'Escape' && isOpen()) {
+                            event.preventDefault();
+                            closeMenu(true);
+                        }
+                    });
+
+                    // 5. Accessible tabs (click + arrow/Home/End keyboard navigation)
+                    function activateTab(targetTab, focusTab) {
+                        tabs.forEach(function (tab) {
+                            const selected = tab === targetTab;
+                            tab.setAttribute('aria-selected', selected ? 'true' : 'false');
+                            tab.setAttribute('tabindex', selected ? '0' : '-1');
+                        });
+                        const controlledId = targetTab.getAttribute('aria-controls');
+                        tabPanels.forEach(function (tp) {
+                            tp.hidden = tp.id !== controlledId;
+                        });
+                        if (focusTab) {
+                            targetTab.focus();
+                        }
+                    }
+
+                    tabs.forEach(function (tab, index) {
+                        tab.addEventListener('click', function () {
+                            activateTab(tab, false);
+                        });
+                        tab.addEventListener('keydown', function (event) {
+                            let nextIndex = null;
+                            if (event.key === 'ArrowRight') nextIndex = (index + 1) % tabs.length;
+                            else if (event.key === 'ArrowLeft') nextIndex = (index - 1 + tabs.length) % tabs.length;
+                            else if (event.key === 'Home') nextIndex = 0;
+                            else if (event.key === 'End') nextIndex = tabs.length - 1;
+                            if (nextIndex !== null) {
+                                event.preventDefault();
+                                activateTab(tabs[nextIndex], true);
+                            }
+                        });
+                    });
+
+                    // 6. Populate "On This Page" dynamically from hidden #nav-tree-container links
+                    function populateOutline() {
+                        if (!outlineList || !outlineEmpty) return;
+                        outlineList.textContent = '';
+                        const sourceLinks = document.querySelectorAll('.container-xxl.has-course-nav #nav-tree-container a');
+                        const hierarchyClasses = ['subsection', 'subsubsection', 'subsubsubsection'];
+                        let count = 0;
+
+                        sourceLinks.forEach(function (src) {
+                            const href = src.getAttribute('href');
+                            const label = (src.textContent || '').trim();
+                            if (!href || !label) return;
+
+                            const li = document.createElement('li');
+                            li.className = 'signals-outline-item';
+
+                            const a = document.createElement('a');
+                            a.className = 'signals-outline-link';
+                            let matchedHierarchy = false;
+                            hierarchyClasses.forEach(function (cls) {
+                                if (src.classList.contains(cls)) {
+                                    a.classList.add(cls);
+                                    matchedHierarchy = true;
+                                }
+                            });
+                            if (!matchedHierarchy) {
+                                a.classList.add('subsection');
+                            }
+                            a.setAttribute('href', href);
+                            a.textContent = label;
+
+                            a.addEventListener('click', function (event) {
+                                if (href.charAt(0) === '#') {
+                                    const rawId = href.slice(1);
+                                    let decodedId = rawId;
+                                    try {
+                                        decodedId = decodeURIComponent(rawId);
+                                    } catch (e) {
+                                        // Use raw id if decoding fails
+                                    }
+                                    const target = document.getElementById(decodedId) || document.getElementById(rawId);
+                                    if (target) {
+                                        event.preventDefault();
+                                        outlineList.querySelectorAll('.signals-outline-link').forEach(function (item) {
+                                            item.classList.remove('is-active');
+                                            item.removeAttribute('aria-current');
+                                        });
+                                        a.classList.add('is-active');
+                                        a.setAttribute('aria-current', 'location');
+                                        closeMenu(false);
+
+                                        const navbar = document.querySelector('nav.navbar, header.sticky-top, .navbar.sticky-top');
+                                        const offset = navbar ? navbar.getBoundingClientRect().height + 16 : 72;
+                                        const top = target.getBoundingClientRect().top + window.scrollY - offset;
+                                        const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                                        window.scrollTo({
+                                            top: Math.max(0, top),
+                                            behavior: reduceMotion ? 'auto' : 'smooth'
+                                        });
+                                        if (window.history && window.history.replaceState) {
+                                            window.history.replaceState(null, '', window.location.pathname + window.location.search + href);
+                                        }
+                                        return;
+                                    }
+                                }
+                                closeMenu(false);
+                            });
+
+                            li.appendChild(a);
+                            outlineList.appendChild(li);
+                            count += 1;
+                        });
+
+                        outlineEmpty.hidden = count > 0;
+                        if (outlineCount) {
+                            outlineCount.textContent = String(count);
+                            outlineCount.hidden = count === 0;
+                        }
+                    }
+                    populateOutline();
+                }
+
+                if (document.readyState === 'loading') {
+                    document.addEventListener('DOMContentLoaded', initSignalsFloatingMenu, { once: true });
+                } else {
+                    initSignalsFloatingMenu();
+                }
+            })();
+        </script>
+    </>
 )}
-
-<script is:inline>
-    let untouchedRight = true;
-
-    if ($('body').width() >= 1200) {
-        const rightCollapse = document.querySelector('#coursenav-collapse');
-        if (rightCollapse) rightCollapse.classList.add('show');
-    } else {
-        const rightCollapse = document.querySelector('#coursenav-collapse');
-        if (rightCollapse) rightCollapse.classList.remove('show');
-    }
-
-    $(window).on('resize', function () {
-        if (untouchedRight) {
-            const rightCollapse = document.querySelector('#coursenav-collapse');
-            if (rightCollapse) {
-                if ($('body').width() >= 1200) {
-                    rightCollapse.classList.add('show');
-                } else {
-                    rightCollapse.classList.remove('show');
-                }
-            }
-        }
-    });
-
-    $('#coursenav-collapse').prev('button').on('click', function () {
-        untouchedRight = false;
-    });
-
-    // Client-side URL matching to guarantee the current page lights up accurately
-    try {
-        const currentPath = window.location.pathname.replace(/\/$/, '');
-        const links = document.querySelectorAll('.course-page-link');
-        let matched = false;
-        links.forEach(link => {
-            const linkPath = new URL(link.href, window.location.origin).pathname.replace(/\/$/, '');
-            if (linkPath === currentPath) {
-                matched = true;
-            }
-        });
-        if (matched) {
-            links.forEach(link => {
-                const linkPath = new URL(link.href, window.location.origin).pathname.replace(/\/$/, '');
-                if (linkPath === currentPath) {
-                    link.classList.add('active-course-page');
-                } else {
-                    link.classList.remove('active-course-page');
-                }
-            });
-        }
-    } catch (e) {
-        // Fallback to server-rendered classes
-    }
-</script>

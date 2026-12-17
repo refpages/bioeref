@@ -1,0 +1,667 @@
+/*
+ * Strictly sandboxed BIOE 205 (Signals & Systems) layout & floating menu styles.
+ * Loaded ONLY by CourseNavContainer.astro when course === 'signals'.
+ *
+ * Defense in depth: 100% of selectors MUST start with one of:
+ *   .container-xxl.has-course-nav
+ *   #course_nav_container
+ *   #signals-floating-menu
+ *   #signals-floating-toggle
+ *   #signals-floating-backdrop
+ *   #signals-floating-panel
+ */
+
+/* Comfortable centered reading width on BIOE 205 pages only; hide the old static left sidebar */
+.container-xxl.has-course-nav {
+    display: block !important;
+    grid-template-columns: none !important;
+    column-gap: 0 !important;
+    max-width: 1080px !important;
+    width: 100% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    padding-left: clamp(1rem, 2.5vw, 2rem) !important;
+    padding-right: clamp(1rem, 2.5vw, 2rem) !important;
+    padding-bottom: 2.5rem !important;
+}
+
+.container-xxl.has-course-nav > #nav_container {
+    display: none !important;
+}
+
+.container-xxl.has-course-nav > div:not(#nav_container):not(#course_nav_container) {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    margin: 0 !important;
+}
+
+.container-xxl.has-course-nav .callout-grid {
+    display: block !important;
+    grid-template-columns: 1fr !important;
+    width: 100% !important;
+    max-width: 100% !important;
+}
+
+.container-xxl.has-course-nav .callout-grid > div:first-child {
+    padding-right: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+}
+
+.container-xxl.has-course-nav .callout-grid > div:last-child:empty,
+.container-xxl.has-course-nav .callout-grid > div.signals-empty-cards {
+    display: none !important;
+}
+
+@media (min-width: 992px) {
+    .container-xxl.has-course-nav .callout-grid {
+        display: block !important;
+        grid-template-columns: 1fr !important;
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+
+    .container-xxl.has-course-nav .callout-grid > div:first-child {
+        padding-right: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+}
+
+@media (min-width: 1200px) {
+    .container-xxl.has-course-nav {
+        display: block !important;
+        grid-template-columns: none !important;
+        column-gap: 0 !important;
+        max-width: 1080px !important;
+        width: 100% !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+    }
+}
+
+/* Zero-footprint host container for the fixed floating navigation UI */
+#course_nav_container {
+    position: static !important;
+    width: 0 !important;
+    height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    pointer-events: none;
+}
+
+/* Theme tokens & isolated box model (light default) */
+#signals-floating-menu {
+    --sfm-panel-bg: rgba(255, 255, 255, 0.97);
+    --sfm-surface-bg: #f4f6f9;
+    --sfm-header-bg: #13294B;
+    --sfm-header-bg-end: #1b3866;
+    --sfm-header-fg: #ffffff;
+    --sfm-text: #1c2430;
+    --sfm-text-secondary: #4a5568;
+    --sfm-text-tertiary: #6b7280;
+    --sfm-border: rgba(19, 41, 75, 0.14);
+    --sfm-hover-bg: rgba(255, 95, 5, 0.085);
+    --sfm-active-bg: rgba(255, 95, 5, 0.125);
+    --sfm-accent: #ff5f05;
+    --sfm-accent-text: #c84113;
+    --sfm-badge-bg: rgba(19, 41, 75, 0.08);
+    --sfm-badge-fg: #13294B;
+    --sfm-tab-bg: #eef1f6;
+    --sfm-tab-active-bg: #ffffff;
+    --sfm-tab-active-fg: #13294B;
+    --sfm-tab-shadow: 0 1px 3px rgba(19, 41, 75, 0.12), 0 0 0 1px rgba(19, 41, 75, 0.05);
+    --sfm-shadow: 0 20px 50px rgba(19, 41, 75, 0.24), 0 6px 16px rgba(19, 41, 75, 0.1);
+    --sfm-backdrop: rgba(19, 41, 75, 0.2);
+    --sfm-scrollbar: rgba(19, 41, 75, 0.2);
+    font-family: inherit;
+    pointer-events: none;
+}
+
+/* Dark theme overrides synced with html[data-bs-theme="dark"] */
+#signals-floating-menu.signals-dark {
+    --sfm-panel-bg: rgba(24, 29, 36, 0.97);
+    --sfm-surface-bg: #1f252e;
+    --sfm-header-bg: #0e1e38;
+    --sfm-header-bg-end: #162d52;
+    --sfm-header-fg: #f8f9fa;
+    --sfm-text: #e9edf2;
+    --sfm-text-secondary: #bcc4cf;
+    --sfm-text-tertiary: #929ca9;
+    --sfm-border: rgba(255, 255, 255, 0.14);
+    --sfm-hover-bg: rgba(255, 122, 47, 0.15);
+    --sfm-active-bg: rgba(255, 122, 47, 0.22);
+    --sfm-accent: #ff7a2f;
+    --sfm-accent-text: #ff9c63;
+    --sfm-badge-bg: rgba(255, 255, 255, 0.1);
+    --sfm-badge-fg: #e9edf2;
+    --sfm-tab-bg: #13171d;
+    --sfm-tab-active-bg: #2a313c;
+    --sfm-tab-active-fg: #f8f9fa;
+    --sfm-tab-shadow: 0 1px 3px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.08);
+    --sfm-shadow: 0 22px 56px rgba(0, 0, 0, 0.58), 0 6px 18px rgba(0, 0, 0, 0.38);
+    --sfm-backdrop: rgba(0, 0, 0, 0.46);
+    --sfm-scrollbar: rgba(255, 255, 255, 0.22);
+}
+
+#signals-floating-menu,
+#signals-floating-menu *,
+#signals-floating-menu *::before,
+#signals-floating-menu *::after {
+    box-sizing: border-box;
+}
+
+/* Explicit [hidden] guards so author display rules never override HTML hidden */
+#signals-floating-backdrop[hidden] {
+    display: none !important;
+}
+
+#signals-floating-panel[hidden] {
+    display: none !important;
+}
+
+#signals-floating-panel .signals-tabpanel[hidden] {
+    display: none !important;
+}
+
+#signals-floating-panel .signals-tab-count[hidden] {
+    display: none !important;
+}
+
+#signals-floating-panel .signals-outline-empty[hidden] {
+    display: none !important;
+}
+
+/* Subtle dismiss backdrop */
+#signals-floating-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1048;
+    background: var(--sfm-backdrop);
+    backdrop-filter: blur(2.5px);
+    -webkit-backdrop-filter: blur(2.5px);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.2s ease, visibility 0s linear 0.2s;
+}
+
+#signals-floating-backdrop.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition: opacity 0.2s ease, visibility 0s linear 0s;
+}
+
+/* Floating pill toggle button (top-right, rides cleanly below the sticky navbar) */
+#signals-floating-toggle {
+    position: fixed;
+    top: var(--sfm-toggle-top, 118px);
+    bottom: auto;
+    right: 1.25rem;
+    z-index: 1050;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0.68rem 1.18rem;
+    border-radius: 999px;
+    border: 1.5px solid rgba(255, 95, 5, 0.72);
+    background: linear-gradient(135deg, #13294B 0%, #1d3c6d 100%);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 0.92rem;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 0.01em;
+    box-shadow: 0 10px 26px rgba(19, 41, 75, 0.32), 0 2px 6px rgba(19, 41, 75, 0.18);
+    cursor: pointer;
+    pointer-events: auto;
+    -webkit-appearance: none;
+    appearance: none;
+    transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+#signals-floating-menu.signals-dark #signals-floating-toggle {
+    border-color: rgba(255, 122, 47, 0.8);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.52), 0 0 0 1px rgba(255, 122, 47, 0.18);
+}
+
+#signals-floating-toggle:hover {
+    transform: translateY(-2px);
+    border-color: #ff5f05;
+    box-shadow: 0 14px 32px rgba(19, 41, 75, 0.4), 0 0 0 3px rgba(255, 95, 5, 0.2);
+}
+
+#signals-floating-toggle:active {
+    transform: translateY(0);
+}
+
+#signals-floating-toggle:focus-visible {
+    outline: 3px solid #ff5f05;
+    outline-offset: 3px;
+}
+
+#signals-floating-toggle .signals-toggle-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    color: #ff853d;
+    line-height: 1;
+}
+
+#signals-floating-toggle .signals-toggle-icon i {
+    display: inline-flex;
+    line-height: 1;
+}
+
+#signals-floating-toggle .signals-toggle-label {
+    white-space: nowrap;
+    line-height: 1;
+}
+
+/* Floating navigation panel (opens downward from top-right pill) */
+#signals-floating-panel {
+    position: fixed;
+    top: var(--sfm-panel-top, 168px);
+    bottom: auto;
+    right: 1.25rem;
+    z-index: 1049;
+    width: min(350px, calc(100vw - 2rem));
+    max-height: min(72vh, calc(100vh - var(--sfm-panel-top, 168px) - 1rem));
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    border-radius: 16px;
+    background: var(--sfm-panel-bg);
+    color: var(--sfm-text);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--sfm-border);
+    box-shadow: var(--sfm-shadow);
+    overflow: hidden;
+    font-family: inherit;
+    opacity: 0;
+    transform: translateY(-10px) scale(0.97);
+    transform-origin: top right;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.18s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.2s;
+}
+
+#signals-floating-panel.is-open {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    visibility: visible;
+    pointer-events: auto;
+    transition: opacity 0.2s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0s;
+}
+
+/* Compact header with eyebrow, title, and close button on one row */
+#signals-floating-panel .signals-panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.8rem 0.9rem 0.8rem 1.05rem;
+    background: linear-gradient(135deg, var(--sfm-header-bg) 0%, var(--sfm-header-bg-end) 100%);
+    color: var(--sfm-header-fg);
+    border-bottom: 2px solid #ff5f05;
+    flex-shrink: 0;
+}
+
+#signals-floating-panel .signals-panel-header-text {
+    min-width: 0;
+    flex: 1 1 auto;
+}
+
+#signals-floating-panel .signals-panel-eyebrow {
+    display: block;
+    margin: 0 0 0.12rem;
+    padding: 0;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: #ff9456;
+    line-height: 1.2;
+}
+
+#signals-floating-panel .signals-panel-title {
+    display: block;
+    margin: 0;
+    padding: 0;
+    font-family: inherit;
+    font-size: 0.98rem;
+    font-weight: 700;
+    line-height: 1.22;
+    color: var(--sfm-header-fg);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+#signals-floating-panel .signals-panel-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    margin: 0;
+    padding: 0;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 0.88rem;
+    line-height: 1;
+    cursor: pointer;
+    flex-shrink: 0;
+    -webkit-appearance: none;
+    appearance: none;
+    transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+
+#signals-floating-panel .signals-panel-close i {
+    display: inline-flex;
+    line-height: 1;
+}
+
+#signals-floating-panel .signals-panel-close:hover {
+    background: rgba(255, 95, 5, 0.34);
+    border-color: rgba(255, 148, 86, 0.8);
+}
+
+#signals-floating-panel .signals-panel-close:active {
+    transform: scale(0.95);
+}
+
+#signals-floating-panel .signals-panel-close:focus-visible {
+    outline: 2px solid #ff9456;
+    outline-offset: 2px;
+}
+
+/* Segmented two-tab bar */
+#signals-floating-panel .signals-tablist {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.25rem;
+    padding: 0.25rem;
+    margin: 0.7rem 0.75rem 0;
+    border-radius: 10px;
+    background: var(--sfm-tab-bg);
+    border: 1px solid var(--sfm-border);
+    flex-shrink: 0;
+}
+
+#signals-floating-panel .signals-tab {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    margin: 0;
+    padding: 0.44rem 0.5rem;
+    border: 0;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--sfm-text-secondary);
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+    cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
+    transition: background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+}
+
+#signals-floating-panel .signals-tab:hover {
+    color: var(--sfm-text);
+}
+
+#signals-floating-panel .signals-tab[aria-selected="true"] {
+    background: var(--sfm-tab-active-bg);
+    color: var(--sfm-tab-active-fg);
+    box-shadow: var(--sfm-tab-shadow);
+}
+
+#signals-floating-panel .signals-tab:focus-visible {
+    outline: 2px solid var(--sfm-accent);
+    outline-offset: 1px;
+}
+
+#signals-floating-panel .signals-tab-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 18px;
+    padding: 0 0.35rem;
+    border-radius: 999px;
+    background: var(--sfm-badge-bg);
+    color: var(--sfm-badge-fg);
+    font-size: 0.7rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+#signals-floating-panel .signals-tab[aria-selected="true"] .signals-tab-count {
+    background: rgba(255, 95, 5, 0.15);
+    color: var(--sfm-accent-text);
+}
+
+/* Scrollable tabpanel body */
+#signals-floating-panel .signals-panel-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 0.6rem 0.75rem 0.75rem;
+}
+
+#signals-floating-panel .signals-panel-body::-webkit-scrollbar {
+    width: 6px;
+}
+
+#signals-floating-panel .signals-panel-body::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+#signals-floating-panel .signals-panel-body::-webkit-scrollbar-thumb {
+    background: var(--sfm-scrollbar);
+    border-radius: 999px;
+}
+
+/* Course Topics list (semantic <ul>, zero browser numbering) */
+#signals-floating-panel .signals-topic-list {
+    list-style: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: flex;
+    flex-direction: column;
+    gap: 0.18rem;
+}
+
+#signals-floating-panel .signals-topic-item {
+    list-style: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+#signals-floating-panel .course-page-link {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 0;
+    padding: 0.46rem 0.58rem;
+    border-radius: 9px;
+    border-left: 3px solid transparent;
+    text-decoration: none;
+    font-size: 0.87rem;
+    font-weight: 500;
+    line-height: 1.3;
+    color: var(--sfm-text);
+    transition: background-color 0.15s ease, color 0.15s ease, transform 0.15s ease, border-color 0.15s ease;
+}
+
+#signals-floating-panel .course-page-link:hover {
+    background-color: var(--sfm-hover-bg);
+    color: var(--sfm-accent-text);
+    transform: translateX(2px);
+    text-decoration: none;
+}
+
+#signals-floating-panel .course-page-link:focus-visible {
+    outline: 2px solid var(--sfm-accent);
+    outline-offset: -2px;
+}
+
+#signals-floating-panel .course-page-link.active-course-page {
+    font-weight: 700;
+    color: var(--sfm-accent-text);
+    background-color: var(--sfm-active-bg);
+    border-left-color: var(--sfm-accent);
+}
+
+#signals-floating-panel .signals-topic-index {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 22px;
+    height: 22px;
+    padding: 0 0.25rem;
+    border-radius: 6px;
+    background: var(--sfm-badge-bg);
+    color: var(--sfm-badge-fg);
+    font-size: 0.72rem;
+    font-weight: 700;
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+#signals-floating-panel .course-page-link.active-course-page .signals-topic-index {
+    background: var(--sfm-accent);
+    color: #ffffff;
+}
+
+#signals-floating-panel .signals-topic-title {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+/* On This Page outline list */
+#signals-floating-panel .signals-outline-list {
+    list-style: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: flex;
+    flex-direction: column;
+    gap: 0.14rem;
+}
+
+#signals-floating-panel .signals-outline-item {
+    list-style: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+#signals-floating-panel .signals-outline-link {
+    display: block;
+    margin: 0;
+    padding: 0.4rem 0.62rem;
+    border-radius: 8px;
+    border-left: 3px solid transparent;
+    text-decoration: none;
+    font-size: 0.86rem;
+    line-height: 1.3;
+    color: var(--sfm-text);
+    transition: background-color 0.15s ease, color 0.15s ease, transform 0.15s ease, border-color 0.15s ease;
+}
+
+#signals-floating-panel .signals-outline-link.subsection {
+    font-weight: 600;
+    color: var(--sfm-text);
+    padding-left: 0.62rem;
+}
+
+#signals-floating-panel .signals-outline-link.subsubsection {
+    font-weight: 500;
+    font-size: 0.82rem;
+    color: var(--sfm-text-secondary);
+    padding-left: 1.4rem;
+}
+
+#signals-floating-panel .signals-outline-link.subsubsubsection {
+    font-weight: 400;
+    font-size: 0.78rem;
+    color: var(--sfm-text-tertiary);
+    padding-left: 2.1rem;
+}
+
+#signals-floating-panel .signals-outline-link:hover {
+    background-color: var(--sfm-hover-bg);
+    color: var(--sfm-accent-text);
+    transform: translateX(2px);
+    text-decoration: none;
+}
+
+#signals-floating-panel .signals-outline-link:focus-visible {
+    outline: 2px solid var(--sfm-accent);
+    outline-offset: -2px;
+}
+
+#signals-floating-panel .signals-outline-link.is-active {
+    background-color: var(--sfm-active-bg);
+    color: var(--sfm-accent-text);
+    border-left-color: var(--sfm-accent);
+}
+
+#signals-floating-panel .signals-outline-empty {
+    margin: 0.4rem 0;
+    padding: 1rem 0.75rem;
+    border-radius: 10px;
+    background: var(--sfm-surface-bg);
+    border: 1px dashed var(--sfm-border);
+    color: var(--sfm-text-secondary);
+    font-size: 0.84rem;
+    line-height: 1.4;
+    text-align: center;
+}
+
+@media (max-width: 480px) {
+    #signals-floating-toggle {
+        top: var(--sfm-toggle-top, 112px);
+        bottom: auto;
+        right: 0.75rem;
+        padding: 0.58rem 0.95rem;
+        font-size: 0.86rem;
+    }
+
+    #signals-floating-panel {
+        top: var(--sfm-panel-top, 160px);
+        bottom: auto;
+        right: 0.75rem;
+        width: calc(100vw - 1.5rem);
+        max-height: min(68vh, calc(100vh - var(--sfm-panel-top, 160px) - 0.75rem));
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #signals-floating-backdrop,
+    #signals-floating-toggle,
+    #signals-floating-panel,
+    #signals-floating-panel .signals-panel-close,
+    #signals-floating-panel .signals-tab,
+    #signals-floating-panel .course-page-link,
+    #signals-floating-panel .signals-outline-link {
+        transition: none !important;
+    }
+}
